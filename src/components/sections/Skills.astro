@@ -1,0 +1,224 @@
+---
+import { skills } from '../../data/site';
+import { pad2 } from '../../lib/format';
+import Icon from '../ui/Icon.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+---
+
+<section id="skills" class="section skills" aria-labelledby="skills-title">
+  <div class="skills__bg" aria-hidden="true"></div>
+  <div class="container">
+    <SectionHeader
+      index="02"
+      kicker={skills.heading.kicker}
+      title={skills.heading.title}
+      intro={skills.heading.intro}
+      id="skills-title"
+    />
+
+    <ul class="skills__grid" data-stagger>
+      {
+        skills.primary.map((skill, i) => (
+          <li class="skill surface spot" data-reveal>
+            <div class="skill__head">
+              <span class="skill__icon">
+                <Icon name={skill.icon} />
+              </span>
+              <span class="skill__num tabular">{pad2(i + 1)}</span>
+            </div>
+            <h3 class="skill__title">{skill.title}</h3>
+            <p class="skill__text">{skill.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="tools">
+      <h3 class="label tools__title" data-reveal>{skills.toolsTitle}</h3>
+      <ul class="tools__grid" data-stagger>
+        {
+          skills.tools.map((tool) => (
+            <li class="tool surface spot" data-reveal>
+              <span class="tool__logo">{tool.icon ? <Icon name={tool.icon} /> : <span>{tool.initials}</span>}</span>
+              <div>
+                <h4 class="tool__name">{tool.name}</h4>
+                <p class="tool__use">{tool.use}</p>
+              </div>
+            </li>
+          ))
+        }
+        <li class="tool tool--also surface" data-reveal>
+          <p class="label">{skills.alsoTitle}</p>
+          <ul class="chips">
+            {skills.also.map((item) => <li class="chip">{item}</li>)}
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills {
+    overflow: hidden;
+  }
+  .skills__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(45% 35% at 15% 30%, rgba(51, 133, 233, 0.18), transparent 70%),
+      radial-gradient(40% 40% at 90% 75%, rgba(219, 223, 230, 0.07), transparent 70%),
+      linear-gradient(180deg, var(--bg) 0%, #061733 22%, #082245 55%, #061733 82%, var(--bg) 100%);
+  }
+
+  /* Skill cards */
+  .skills__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .skill {
+    display: flex;
+    flex-direction: column;
+    padding: 1.6rem 1.5rem 1.75rem;
+    min-height: 300px;
+    transition:
+      transform 0.6s var(--ease-out),
+      border-color 0.4s;
+  }
+  .skill:hover {
+    transform: translateY(-6px);
+    border-color: var(--line-strong);
+  }
+  .skill__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: auto;
+    padding-bottom: 2.5rem;
+  }
+  .skill__icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    font-size: 1.4rem;
+    color: var(--lamp);
+    background: linear-gradient(150deg, rgba(142, 192, 255, 0.28), rgba(11, 76, 154, 0.35));
+    border: 1px solid rgba(142, 192, 255, 0.25);
+    box-shadow: 0 10px 30px -10px rgba(51, 133, 233, 0.6);
+    transition: transform 0.6s var(--ease-out);
+  }
+  .skill:hover .skill__icon {
+    transform: rotate(-6deg) scale(1.06);
+  }
+  .skill__num {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+  }
+  .skill__title {
+    font-weight: 800;
+    font-stretch: 70%;
+    font-size: clamp(1.5rem, 1.25rem + 0.7vw, 1.9rem);
+    line-height: 1.02;
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+  }
+  .skill__text {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+
+  /* Tools */
+  .tools {
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+  .tools__title {
+    margin-bottom: 1.25rem;
+  }
+  .tools__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .tool {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 1.35rem;
+    border-radius: var(--radius);
+    transition: transform 0.6s var(--ease-out);
+  }
+  .tool:not(.tool--also):hover {
+    transform: translateY(-4px);
+  }
+  .tool__logo {
+    width: 58px;
+    height: 58px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: radial-gradient(circle at 30% 25%, #ffffff, var(--halo) 55%, #b9c9e2);
+    color: var(--midnight);
+    font-size: 1.7rem;
+    font-weight: 800;
+    font-stretch: 70%;
+    box-shadow: 0 0 30px -6px rgba(142, 192, 255, 0.5);
+  }
+  .tool__logo span {
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+  }
+  .tool__name {
+    font-weight: 800;
+    font-stretch: 72%;
+    font-size: 1.45rem;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  .tool__use {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+  .tool--also {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.85rem;
+  }
+
+  @media (max-width: 1100px) {
+    .skills__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .skill {
+      min-height: 250px;
+    }
+  }
+  @media (max-width: 899px) {
+    .tools__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .tool--also {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 600px) {
+    .skills__grid,
+    .tools__grid {
+      grid-template-columns: 1fr;
+    }
+    .skill {
+      min-height: 0;
+    }
+    .skill__head {
+      padding-bottom: 1.75rem;
+    }
+  }
+</style>

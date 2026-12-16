@@ -1,0 +1,221 @@
+---
+import { work } from '../../data/site';
+import { slugify } from '../../lib/format';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import VideoCard from '../work/VideoCard.astro';
+import VideoLightbox from '../work/VideoLightbox.astro';
+
+// Videos come from `work.videos` in src/data/site.ts. While it's empty,
+// a "coming soon" card is shown instead of the grid.
+const { videos, empty } = work;
+const hasVideos = videos.length > 0;
+
+// Filter buttons are generated from each video's `filter` value (in first-seen order).
+const filters = [...new Set(videos.map((v) => v.filter).filter((f): f is string => Boolean(f)))].map((label) => ({
+  label,
+  value: slugify(label),
+  count: videos.filter((v) => v.filter === label).length,
+}));
+---
+
+<section id="work" class="section work" aria-labelledby="work-title">
+  <div class="container">
+    <SectionHeader
+      index="03"
+      kicker={work.heading.kicker}
+      title={work.heading.title}
+      intro={work.heading.intro}
+      id="work-title"
+    />
+
+    {
+      !hasVideos && (
+        <div class="work__empty surface spot" data-reveal>
+          <span class="work__empty-icon">
+            <Icon name="lucide:clapperboard" />
+          </span>
+          <h3 class="work__empty-title">{empty.title}</h3>
+          <p class="work__empty-text">{empty.text}</p>
+          <Button href={empty.cta.href} variant="ghost" icon={empty.cta.icon}>
+            {empty.cta.label}
+          </Button>
+        </div>
+      )
+    }
+
+    {
+      filters.length > 1 && (
+        <div class="work__filters" role="group" aria-label="Filter videos" data-reveal>
+          <button type="button" class="filter is-active" aria-pressed="true" data-filter="all">
+            {work.allLabel} <span class="tabular">{videos.length}</span>
+          </button>
+          {filters.map((f) => (
+            <button type="button" class="filter" aria-pressed="false" data-filter={f.value}>
+              {f.label} <span class="tabular">{f.count}</span>
+            </button>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      hasVideos && (
+        <ul class="work__grid" data-work-grid>
+          {videos.map((video, i) => (
+            <li
+              class="work__item"
+              data-group={video.filter ? slugify(video.filter) : ''}
+              data-reveal
+              style={`--i:${i % 4}; view-transition-name: vcard-${i}`}
+            >
+              <VideoCard video={video} index={i} />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      hasVideos && (
+        <p class="work__note" data-reveal>
+          <Icon name="lucide:mouse-pointer-click" />
+          {work.note}
+        </p>
+      )
+    }
+  </div>
+
+  {hasVideos && <VideoLightbox />}
+</section>
+
+<style>
+  .work__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  .filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem 0.6rem 1.1rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-soft);
+    transition:
+      background 0.3s,
+      color 0.3s,
+      border-color 0.3s,
+      transform 0.4s var(--ease-out);
+  }
+  .filter span {
+    min-width: 1.6rem;
+    padding: 0.05rem 0.4rem;
+    border-radius: var(--radius-pill);
+    background: rgba(142, 192, 255, 0.12);
+    font-size: 0.72rem;
+    text-align: center;
+  }
+  .filter:hover {
+    border-color: rgba(142, 192, 255, 0.5);
+    color: var(--text);
+  }
+  .filter.is-active {
+    background: var(--lamp);
+    border-color: var(--lamp);
+    color: var(--midnight);
+    box-shadow: 0 8px 30px -10px rgba(142, 192, 255, 0.7);
+  }
+  .filter.is-active span {
+    background: rgba(3, 9, 19, 0.1);
+  }
+  .filter:active {
+    transform: scale(0.96);
+  }
+
+  .work__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  }
+  .work__item[hidden] {
+    display: none;
+  }
+
+  /* Empty state (no videos yet) */
+  .work__empty {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: clamp(3rem, 2rem + 5vw, 5.5rem) clamp(1.5rem, 4vw, 3rem);
+    text-align: center;
+    overflow: hidden;
+  }
+  .work__empty-icon {
+    width: 64px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 0.5rem;
+    border-radius: 20px;
+    font-size: 1.6rem;
+    color: var(--lamp);
+    background: linear-gradient(150deg, rgba(142, 192, 255, 0.28), rgba(11, 76, 154, 0.35));
+    border: 1px solid rgba(142, 192, 255, 0.25);
+    box-shadow: 0 0 50px -8px rgba(51, 133, 233, 0.7);
+  }
+  .work__empty-title {
+    font-weight: 800;
+    font-stretch: 70%;
+    font-size: clamp(1.9rem, 1.4rem + 1.8vw, 3rem);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .work__empty-text {
+    max-width: 46ch;
+    margin-bottom: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .work__note {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 2rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+  .work__note :global(svg) {
+    color: var(--sky);
+  }
+
+  @media (max-width: 899px) {
+    .work__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .work__filters {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+    .work__filters::-webkit-scrollbar {
+      display: none;
+    }
+    .filter {
+      flex: none;
+    }
+  }
+  @media (max-width: 560px) {
+    .work__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,0 +1,181 @@
+---
+/** Modal video player (native <dialog>: focus trap + Esc for free). */
+import Icon from '../ui/Icon.astro';
+---
+
+<dialog class="lb" data-lightbox aria-labelledby="lb-title">
+  <div class="lb__top">
+    <div>
+      <p class="lb__meta tabular" data-lb-meta></p>
+      <h3 class="lb__title" id="lb-title" data-lb-title>Video</h3>
+    </div>
+    <button type="button" class="lb__btn" data-lb-close aria-label="Close video">
+      <Icon name="lucide:x" />
+    </button>
+  </div>
+  <div class="lb__stage" data-lb-stage>
+    <button type="button" class="lb__btn lb__nav lb__nav--prev" data-lb-prev aria-label="Previous video">
+      <Icon name="lucide:chevron-left" />
+    </button>
+    <div class="lb__frame" data-lb-frame>
+      <video data-lb-video controls playsinline preload="none"></video>
+    </div>
+    <button type="button" class="lb__btn lb__nav lb__nav--next" data-lb-next aria-label="Next video">
+      <Icon name="lucide:chevron-right" />
+    </button>
+  </div>
+</dialog>
+
+<style>
+  .lb {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .lb[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    animation: lb-in 0.4s var(--ease-out);
+  }
+  .lb::backdrop {
+    background:
+      radial-gradient(50% 60% at 50% 55%, rgba(51, 133, 233, 0.22), transparent 70%),
+      rgba(3, 9, 19, 0.9);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    animation: lb-fade 0.4s var(--ease-out);
+  }
+  .lb.is-closing {
+    animation: lb-out 0.22s ease forwards;
+  }
+  .lb.is-closing::backdrop {
+    animation: lb-fade 0.22s ease reverse forwards;
+  }
+
+  .lb__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: max(1rem, env(safe-area-inset-top)) var(--gutter) 1rem;
+  }
+  .lb__meta {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sky);
+  }
+  .lb__title {
+    font-weight: 800;
+    font-stretch: 70%;
+    font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .lb__stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    min-height: 0;
+    padding: 0 var(--gutter) max(1.5rem, env(safe-area-inset-bottom));
+  }
+  .lb__frame {
+    height: 100%;
+    max-height: 84vh;
+    max-width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #000;
+    box-shadow:
+      0 0 0 1px var(--glass-border),
+      0 40px 120px -30px rgba(51, 133, 233, 0.55);
+  }
+  /* Landscape videos: 16:9 frame, as wide as the screen allows */
+  .lb__frame.is-landscape {
+    flex: 0 1 auto;
+    min-width: 0;
+    height: auto;
+    width: min(1280px, 100%, calc(78vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+  }
+  .lb__frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+  }
+
+  .lb__btn {
+    width: 52px;
+    height: 52px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    transition:
+      background 0.3s,
+      color 0.3s,
+      transform 0.4s var(--ease-out);
+  }
+  .lb__btn:hover {
+    background: var(--lamp);
+    color: var(--midnight);
+    transform: scale(1.06);
+  }
+
+  @media (max-width: 640px) {
+    .lb__stage {
+      position: relative;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+    .lb__frame {
+      max-height: none;
+    }
+    .lb__nav {
+      position: absolute;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+    .lb__nav--prev {
+      left: calc(50% - 64px);
+    }
+    .lb__nav--next {
+      right: calc(50% - 64px);
+    }
+  }
+
+  @keyframes lb-in {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+  @keyframes lb-out {
+    to {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+  @keyframes lb-fade {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

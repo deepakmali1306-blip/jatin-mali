@@ -1,0 +1,279 @@
+---
+import { hero, primaryContact, profile } from '../../data/site';
+import Button from '../ui/Button.astro';
+import Marquee from '../ui/Marquee.astro';
+---
+
+<section id="home" class="hero" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__glow" data-hero-glow></div>
+  </div>
+
+  <div class="hero__inner container">
+    <div class="hero__top">
+      <p class="hero__eyebrow" data-reveal>
+        <span class="pulse" aria-hidden="true"></span>
+        {hero.eyebrow}
+      </p>
+      <p class="hero__status glass" data-reveal style="--d:140">
+        <span class="pulse" aria-hidden="true"></span>
+        {profile.availability}
+      </p>
+    </div>
+
+    <div class="hero__main">
+      <h1 id="hero-title" class="hero__title display" data-reveal="lines" style="--d:80">
+        {
+          hero.headline.map((line, i) => (
+            <span class="line" style={`--l:${i}`}>
+              <span>{line.accent ? <em>{line.text}</em> : line.text}</span>
+            </span>
+          ))
+        }
+      </h1>
+
+      <div class="hero__aside">
+        <p class="hero__intro" data-reveal style="--d:420">{hero.intro}</p>
+        <div class="hero__ctas" data-reveal style="--d:540">
+          {
+            hero.ctas.map((cta) => (
+              <Button href={cta.href} variant={cta.variant} icon={cta.icon} magnetic>
+                {cta.label}
+              </Button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <dl class="hero__meta" data-reveal style="--d:660">
+      <div>
+        <dt class="label">Based in</dt>
+        <dd>{profile.street}, {profile.city}</dd>
+      </div>
+      <div>
+        <dt class="label">Local time</dt>
+        <dd class="tabular" data-local-time data-tz={profile.timezone} data-tz-label={profile.timezoneLabel}>
+          {profile.timezoneLabel}
+        </dd>
+      </div>
+      <div class="hero__meta-mail">
+        <dt class="label">{primaryContact.label}</dt>
+        <dd><a href={primaryContact.href}>{primaryContact.value}</a></dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="hero__strip" data-reveal="fade" style="--d:800">
+    <Marquee items={hero.marquee} />
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* ---------- Background: blue-hour gradient + lamp glow ---------- */
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--grad-sky);
+  }
+  .hero__bg::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 30%;
+    background: linear-gradient(180deg, transparent, var(--bg));
+  }
+  .hero__glow {
+    position: absolute;
+    left: 74%;
+    top: 60%;
+    width: min(70vmax, 1100px);
+    aspect-ratio: 1;
+    margin: calc(min(70vmax, 1100px) / -2) 0 0 calc(min(70vmax, 1100px) / -2);
+    background: var(--glow-lamp);
+    opacity: 0.45;
+    transform: translate3d(var(--gx, 0px), var(--gy, 0px), 0);
+    transition: transform 1.6s var(--ease-out);
+    will-change: transform;
+  }
+
+  /* ---------- Layout ---------- */
+  .hero__inner {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(1.5rem, 4vh, 3rem);
+    padding-block: clamp(1.25rem, 4vh, 3rem);
+  }
+  .hero__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+  .hero__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+    align-items: end;
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+  }
+
+  .hero__eyebrow,
+  .hero__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.45rem 1rem 0.45rem 0.8rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+  }
+  .hero__eyebrow {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: var(--text-soft);
+  }
+  .hero__status {
+    color: var(--text);
+    box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+  }
+
+  .hero__title {
+    font-size: var(--fs-hero);
+  }
+  .hero__title em {
+    font-size: 1.04em;
+    line-height: 0.8;
+  }
+
+  .hero__aside {
+    padding-bottom: 0.4rem;
+  }
+  .hero__intro {
+    font-size: var(--fs-md);
+    color: var(--text-soft);
+    margin-bottom: clamp(1.5rem, 3.5vh, 2.25rem);
+  }
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* Details row — its top edge doubles as a glowing horizon line */
+  .hero__meta {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2.75rem;
+    padding-top: clamp(1.1rem, 2.5vh, 1.5rem);
+  }
+  .hero__meta::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(142, 192, 255, 0.18) 0%, rgba(142, 192, 255, 0.45) 55%, rgba(219, 223, 230, 0.7) 78%, transparent 100%);
+    box-shadow: 0 0 40px 6px rgba(51, 133, 233, 0.12);
+  }
+  .hero__meta dt {
+    margin-bottom: 0.3rem;
+    font-size: 0.68rem;
+  }
+  .hero__meta dd {
+    font-size: var(--fs-sm);
+    font-weight: 500;
+  }
+  .hero__meta a {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.5s var(--ease-out);
+  }
+  .hero__meta a:hover {
+    background-size: 100% 1px;
+  }
+
+  .pulse {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--sky);
+    box-shadow: 0 0 10px var(--azure);
+  }
+  .pulse::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid var(--sky);
+    animation: pulse 2.2s var(--ease-out) infinite;
+  }
+
+  /* ---------- Marquee strip ---------- */
+  .hero__strip {
+    position: relative;
+    z-index: 3;
+  }
+
+  @keyframes pulse {
+    from {
+      transform: scale(0.6);
+      opacity: 1;
+    }
+    to {
+      transform: scale(1.8);
+      opacity: 0;
+    }
+  }
+
+  /* ---------- Responsive ---------- */
+  /* short laptop screens: keep the essentials above the fold */
+  @media (min-width: 900px) and (max-height: 800px) {
+    .hero__meta {
+      display: none;
+    }
+  }
+  @media (max-width: 899px) {
+    .hero__main {
+      grid-template-columns: 1fr;
+    }
+    .hero__title {
+      font-size: clamp(3.5rem, 1.5rem + 13vw, 9rem);
+    }
+    .hero__aside {
+      max-width: 46ch;
+    }
+    .hero__glow {
+      left: 60%;
+      top: 72%;
+    }
+  }
+  @media (max-width: 560px) {
+    .hero__title {
+      font-size: clamp(3.4rem, 20vw, 5.75rem);
+    }
+    .hero__ctas :global(.btn) {
+      flex: 1 1 auto;
+    }
+    .hero__meta {
+      gap: 1rem 1.75rem;
+    }
+    .hero__meta-mail {
+      flex-basis: 100%;
+    }
+  }
+</style>

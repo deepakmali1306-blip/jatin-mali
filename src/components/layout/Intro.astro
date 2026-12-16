@@ -1,0 +1,94 @@
+---
+/**
+ * First-visit intro curtain. Pure CSS (works without JS); skipped on repeat
+ * visits in the same tab session and for reduced-motion users (see BaseLayout).
+ */
+import { profile } from '../../data/site';
+---
+
+<div class="intro" aria-hidden="true">
+  <div class="intro__inner">
+    <span class="intro__mark">{profile.initials}</span>
+    <span class="intro__bar"><i></i></span>
+    <span class="intro__role">{profile.role}</span>
+  </div>
+</div>
+
+<style>
+  .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(60% 50% at 50% 55%, rgba(51, 133, 233, 0.22), transparent 70%),
+      var(--midnight);
+    pointer-events: none;
+    animation: intro-out 0.85s var(--ease-in-out) 0.75s forwards;
+  }
+  :global(.no-intro) .intro {
+    display: none;
+  }
+  .intro__inner {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    animation: intro-inner 0.85s var(--ease-in-out) 0.75s forwards;
+  }
+  .intro__mark {
+    font-weight: 800;
+    font-stretch: 66%;
+    font-size: 3.4rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    background: var(--grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: intro-rise 0.7s var(--ease-out) both;
+  }
+  .intro__bar {
+    width: 120px;
+    height: 1px;
+    background: rgba(142, 192, 255, 0.16);
+    overflow: hidden;
+  }
+  .intro__bar i {
+    display: block;
+    height: 100%;
+    background: var(--grad-accent);
+    transform-origin: left;
+    animation: intro-bar 0.7s var(--ease-in-out) 0.05s both;
+  }
+  .intro__role {
+    font-size: 0.7rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    animation: intro-rise 0.7s var(--ease-out) 0.12s both;
+  }
+  @keyframes intro-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @keyframes intro-bar {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes intro-inner {
+    to {
+      opacity: 0;
+      transform: translateY(-24px);
+    }
+  }
+  @keyframes intro-out {
+    to {
+      clip-path: inset(0 0 100% 0);
+      visibility: hidden;
+    }
+  }
+</style>

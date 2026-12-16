@@ -1,0 +1,313 @@
+---
+import { contact, socials } from '../../data/site';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<section id="contact" class="section contact" aria-labelledby="contact-title">
+  <div class="contact__bg" aria-hidden="true">
+    <div class="contact__glow"></div>
+    <div class="contact__horizon"></div>
+  </div>
+
+  <div class="container">
+    <div class="contact__meta" data-reveal="fade">
+      <span class="contact__index tabular">05</span>
+      <span class="contact__rule" aria-hidden="true"></span>
+      <span class="label">{contact.kicker}</span>
+    </div>
+
+    <h2 id="contact-title" class="contact__title display" data-reveal="lines">
+      {
+        contact.headline.map((line, i) => (
+          <span class="line" style={`--l:${i}`}>
+            <span>{line.accent ? <em>{line.text}</em> : line.text}</span>
+          </span>
+        ))
+      }
+    </h2>
+
+    <div class="contact__row">
+      <p class="contact__text" data-reveal style="--d:200">{contact.text}</p>
+      <div data-reveal style="--d:320">
+        <Button href={contact.cta.href} icon={contact.cta.icon} external={contact.cta.external} magnetic>
+          {contact.cta.label}
+        </Button>
+      </div>
+    </div>
+
+    <ul class="contact__cards" data-stagger style={`--cols:${contact.channels.length}`}>
+      {
+        contact.channels.map((c) => (
+          <li class="ccard surface spot" data-reveal>
+            <div class="ccard__head">
+              <span class="ccard__icon">
+                <Icon name={c.icon} />
+              </span>
+              <span class="label">{c.label}</span>
+            </div>
+            <a
+              class="ccard__value"
+              href={c.href}
+              {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              {c.value}
+            </a>
+            <div class="ccard__actions">
+              <a
+                class="mini-btn mini-btn--solid"
+                href={c.href}
+                {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                {c.action}
+                <Icon name="lucide:arrow-up-right" />
+              </a>
+              {c.copy && (
+                <button type="button" class="mini-btn" data-copy={c.copy} data-copy-label={`${c.label} copied`}>
+                  <Icon name="lucide:copy" />
+                  Copy
+                </button>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      socials.length > 0 && (
+        <div class="contact__socials" data-reveal>
+          <p class="label">{contact.socialsTitle}</p>
+          <ul>
+            {socials.map((s) => (
+              <li>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" class="social" aria-label={s.label}>
+                  <Icon name={s.icon} />
+                  <span>{s.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .contact {
+    overflow: hidden;
+    padding-bottom: clamp(4rem, 3rem + 4vw, 7rem);
+  }
+  .contact__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, var(--bg) 0%, #051329 45%, #071b3a 100%);
+  }
+  /* blend the glow into the footer colour so there's no hard edge */
+  .contact__bg::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 38%;
+    background: linear-gradient(180deg, rgba(7, 27, 58, 0), #071b3a 92%);
+  }
+  .contact__glow {
+    position: absolute;
+    left: 50%;
+    bottom: -22%;
+    width: min(1400px, 140vw);
+    aspect-ratio: 1.6;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(245, 248, 253, 0.32), rgba(142, 192, 255, 0.2) 35%, rgba(51, 133, 233, 0.1) 60%, transparent);
+  }
+  .contact__horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 32%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(142, 192, 255, 0.35), transparent);
+  }
+
+  .contact__meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.4rem;
+  }
+  .contact__index {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.35rem;
+    line-height: 1;
+    color: var(--sky);
+  }
+  .contact__rule {
+    width: 56px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--sky), transparent);
+  }
+
+  .contact__title {
+    font-size: clamp(3.4rem, 1rem + 10vw, 10.5rem);
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .contact__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .contact__text {
+    max-width: 44ch;
+    font-size: var(--fs-md);
+    color: var(--text-soft);
+  }
+
+  /* Channel cards */
+  .contact__cards {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  .ccard {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    transition:
+      transform 0.6s var(--ease-out),
+      border-color 0.4s;
+  }
+  .ccard:hover {
+    transform: translateY(-5px);
+    border-color: var(--line-strong);
+  }
+  .ccard__head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .ccard__icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 1.15rem;
+    color: var(--sky);
+    background: rgba(51, 133, 233, 0.14);
+    border: 1px solid var(--line-strong);
+  }
+  .ccard__value {
+    font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+    font-weight: 600;
+    word-break: break-word;
+    transition: color 0.3s;
+  }
+  .ccard__value:hover {
+    color: var(--sky);
+  }
+  .ccard__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+  }
+  .mini-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 38px;
+    padding: 0 0.95rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line-strong);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-soft);
+    transition:
+      background 0.3s,
+      color 0.3s,
+      border-color 0.3s;
+  }
+  .mini-btn:hover {
+    border-color: rgba(142, 192, 255, 0.55);
+    color: var(--text);
+    background: rgba(51, 133, 233, 0.14);
+  }
+  .mini-btn--solid {
+    background: rgba(245, 248, 253, 0.08);
+    color: var(--text);
+  }
+
+  /* Socials */
+  .contact__socials {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  .contact__socials ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .social {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    height: 46px;
+    padding: 0 1.1rem 0 0.9rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line-strong);
+    background: rgba(3, 9, 19, 0.35);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-soft);
+    transition:
+      background 0.3s,
+      color 0.3s,
+      border-color 0.3s,
+      transform 0.4s var(--ease-out);
+  }
+  .social :global(svg) {
+    font-size: 1.15rem;
+  }
+  .social:hover {
+    background: var(--lamp);
+    border-color: var(--lamp);
+    color: var(--midnight);
+    transform: translateY(-3px);
+  }
+
+  @media (max-width: 899px) {
+    .contact__cards {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .social span {
+      display: none;
+    }
+    .social {
+      width: 46px;
+      padding: 0;
+      justify-content: center;
+    }
+    .contact__row :global(.btn) {
+      width: 100%;
+    }
+    .contact__row > div {
+      width: 100%;
+    }
+  }
+</style>

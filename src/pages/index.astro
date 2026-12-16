@@ -1,0 +1,28 @@
+---
+/**
+ * Home page. Sections render in the order listed below —
+ * reorder, remove or add sections here. Content lives in src/data/site.ts.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/layout/Footer.astro';
+import Nav from '../components/layout/Nav.astro';
+import About from '../components/sections/About.astro';
+import Contact from '../components/sections/Contact.astro';
+import Hero from '../components/sections/Hero.astro';
+import Process from '../components/sections/Process.astro';
+import Skills from '../components/sections/Skills.astro';
+import Work from '../components/sections/Work.astro';
+---
+
+<BaseLayout>
+  <Nav slot="header" />
+
+  <Hero />
+  <About />
+  <Skills />
+  <Work />
+  <Process />
+  <Contact />
+
+  <Footer slot="footer" />
+</BaseLayout>

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+artifact/
+.astro/
+.env
+.env.*
+.DS_Store
+
+# Original camera files (the site uses the compressed copies in public/media/work)
+/*.MP4
+/*.mp4
+/*.MOV
+/*.mov

@@ -1,0 +1,157 @@
+---
+/**
+ * Pill button. Renders <a> when `href` is set, otherwise <button>.
+ *   variant: primary (glowing light) | ghost (glass outline)
+ *   magnetic: drifts toward the pointer on desktop
+ */
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+type Props = {
+  href?: string;
+  variant?: 'primary' | 'ghost';
+  size?: 'md' | 'sm';
+  icon?: string;
+  magnetic?: boolean;
+  external?: boolean;
+  class?: string;
+} & Omit<HTMLAttributes<'a'>, 'class'>;
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  icon,
+  magnetic = false,
+  external = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const Tag = href ? 'a' : 'button';
+const linkProps = href
+  ? { href, ...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {}) }
+  : { type: 'button' };
+---
+
+<Tag
+  class:list={['btn', `btn--${variant}`, `btn--${size}`, className]}
+  data-magnetic={magnetic ? '' : undefined}
+  {...linkProps}
+  {...rest}
+>
+  <span class="btn__label"><slot /></span>
+  {
+    icon && (
+      <span class:list={['btn__icon', { 'btn__icon--arrow': icon.includes('arrow-up-right') }]}>
+        <Icon name={icon} />
+      </span>
+    )
+  }
+</Tag>
+
+<style>
+  .btn {
+    --h: 54px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    height: var(--h);
+    padding: 0 0.5rem 0 1.6rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    white-space: nowrap;
+    overflow: hidden;
+    isolation: isolate;
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+    transition:
+      transform 0.5s var(--ease-out),
+      background-color 0.3s,
+      color 0.3s,
+      border-color 0.3s,
+      box-shadow 0.5s var(--ease-out);
+  }
+  .btn:not(:has(.btn__icon)) {
+    padding-right: 1.6rem;
+  }
+  .btn--sm {
+    --h: 44px;
+    padding-left: 1.15rem;
+    font-size: 0.875rem;
+    gap: 0.55rem;
+  }
+
+  /* Primary: lamp-light pill with a soft blue glow */
+  .btn--primary {
+    background: var(--lamp);
+    color: var(--midnight);
+    box-shadow:
+      inset 0 -2px 0 rgba(10, 47, 94, 0.12),
+      0 10px 40px -12px rgba(142, 192, 255, 0.65);
+  }
+  /* light sweep on hover */
+  .btn--primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgba(142, 192, 255, 0.45) 50%, transparent 70%);
+    transform: translateX(-110%);
+    transition: transform 0.9s var(--ease-out);
+  }
+  .btn--primary:hover {
+    box-shadow:
+      inset 0 -2px 0 rgba(10, 47, 94, 0.12),
+      0 16px 54px -10px rgba(142, 192, 255, 0.9);
+  }
+  .btn--primary:hover::before {
+    transform: translateX(110%);
+  }
+
+  /* Ghost: glass outline */
+  .btn--ghost {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--line-strong);
+    color: var(--text);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .btn--ghost:hover {
+    border-color: rgba(142, 192, 255, 0.55);
+    background: rgba(51, 133, 233, 0.14);
+  }
+
+  .btn__icon {
+    display: grid;
+    place-items: center;
+    width: calc(var(--h) - 12px);
+    height: calc(var(--h) - 12px);
+    border-radius: 50%;
+    font-size: 1.05em;
+    transition:
+      transform 0.5s var(--ease-out),
+      background-color 0.3s;
+  }
+  .btn--primary .btn__icon {
+    background: var(--midnight);
+    color: var(--lamp);
+  }
+  .btn--ghost .btn__icon {
+    background: rgba(142, 192, 255, 0.12);
+    color: var(--sky);
+  }
+  .btn:hover .btn__icon {
+    transform: scale(1.1);
+  }
+  .btn:hover .btn__icon--arrow {
+    transform: rotate(45deg);
+  }
+  .btn:active {
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(0.97);
+  }
+</style>

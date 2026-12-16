@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="g" cx="35%" cy="28%" r="80%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#dbdfe6"/>
+      <stop offset="1" stop-color="#8ec0ff"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="32" fill="#030913"/>
+  <circle cx="32" cy="32" r="27" fill="url(#g)"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="800" font-size="23" letter-spacing=".5" fill="#030913">JM</text>
+</svg>

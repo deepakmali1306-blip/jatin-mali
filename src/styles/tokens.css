@@ -1,0 +1,91 @@
+/* =====================================================================
+ *  DESIGN TOKENS — "Blue Hour" theme
+ *  Palette sampled from the theme image:
+ *    sky #3385E9 · hills #084184 · lake #053B76 · deep water #172D52
+ *    lamp #FFFFFF · halo #DBDFE6 · linen #AFA39C · sandstone #9C9083
+ *  Change the theme here; components only use these variables.
+ * ===================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Raw palette ---- */
+  --midnight: #030913;   /* page base, darker than the image's night water */
+  --night: #061226;
+  --deep: #0a1c38;       /* ~ deep water */
+  --lake: #0a2f5e;       /* ~ lake navy */
+  --cobalt: #0b4c9a;     /* ~ distant hills */
+  --azure: #3385e9;      /* sky — primary accent */
+  --sky: #8ec0ff;        /* lifted sky — text accents */
+  --halo: #dbdfe6;       /* lamp halo */
+  --lamp: #f5f8fd;       /* lamp light */
+  --linen: #ddd3c8;      /* linen shirt, lifted — warm accent */
+  --sand: #afa39c;
+  --stone: #9c9083;
+
+  /* ---- Semantic colors ---- */
+  --bg: var(--midnight);
+  --text: #e8edf5;
+  --text-soft: #b9c5d8;
+  --text-muted: #8494ae;
+  --accent: var(--azure);
+  --accent-soft: var(--sky);
+  --warm: var(--linen);
+  --line: rgba(142, 192, 255, 0.11);
+  --line-strong: rgba(142, 192, 255, 0.22);
+
+  /* ---- Surfaces ---- */
+  --surface: linear-gradient(160deg, rgba(30, 66, 128, 0.26) 0%, rgba(6, 18, 38, 0.55) 100%);
+  --surface-hover: linear-gradient(160deg, rgba(40, 86, 160, 0.34) 0%, rgba(8, 24, 50, 0.6) 100%);
+  --glass-bg: rgba(6, 18, 38, 0.5);
+  --glass-bg-strong: rgba(5, 14, 30, 0.78);
+  --glass-border: rgba(170, 205, 255, 0.14);
+  --glass-blur: blur(18px) saturate(150%);
+
+  /* ---- Gradients & light ---- */
+  --grad-sky: linear-gradient(180deg, #0d3c80 0%, #0a2a5a 34%, #061732 66%, var(--midnight) 100%);
+  --grad-accent: linear-gradient(120deg, var(--sky) 0%, var(--azure) 55%, var(--cobalt) 100%);
+  --grad-text: linear-gradient(180deg, #ffffff 10%, var(--halo) 45%, var(--sky) 100%);
+  --glow-lamp: radial-gradient(closest-side, rgba(245, 248, 253, 0.85), rgba(219, 223, 230, 0.32) 32%, rgba(51, 133, 233, 0.16) 62%, transparent);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 60px -30px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 0 1px rgba(142, 192, 255, 0.18), 0 20px 60px -20px rgba(51, 133, 233, 0.55);
+
+  /* ---- Typography ---- */
+  --font-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Instrument Serif', 'Times New Roman', Georgia, serif;
+  --display-stretch: 66%;   /* Archivo width axis: 62% (narrow) → 125% (wide) */
+  --display-weight: 800;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
+  --fs-lg: clamp(1.3rem, 1.05rem + 1vw, 1.85rem);
+  --fs-xl: clamp(1.8rem, 1.3rem + 2vw, 3rem);
+  --fs-display: clamp(3.2rem, 1.4rem + 7.6vw, 8.75rem);
+  /* hero headline also scales with viewport height so it always fits the first screen */
+  --fs-hero: clamp(3.5rem, min(1rem + 11vw, 19vh), 12.5rem);
+
+  /* ---- Layout ---- */
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --space-section: clamp(4.5rem, 2.5rem + 5.5vw, 7.5rem);
+  --nav-h: 76px;
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.2s;
+  --dur: 0.45s;
+  --dur-slow: 0.9s;
+}
+
+@media (max-width: 899px) {
+  :root {
+    --nav-h: 68px;
+  }
+}

@@ -1,0 +1,77 @@
+---
+/** Infinite horizontal ticker. Pauses on hover; static for reduced motion. */
+import Icon from './Icon.astro';
+
+interface Props {
+  items: string[];
+  /** Seconds per loop. */
+  speed?: number;
+}
+
+const { items, speed = 38 } = Astro.props;
+---
+
+<div class="marquee" style={`--speed:${speed}s`}>
+  <p class="sr-only">{items.join(', ')}</p>
+  {
+    [0, 1].map((copy) => (
+      <ul class="marquee__track" aria-hidden="true">
+        {items.map((item) => (
+          <li>
+            <Icon name="lucide:sparkle" class="marquee__star" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    ))
+  }
+</div>
+
+<style>
+  .marquee {
+    display: flex;
+    overflow: hidden;
+    border-block: 1px solid var(--line);
+    background: rgba(3, 9, 19, 0.55);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee__track {
+    display: flex;
+    flex: none;
+    min-width: 100%;
+    animation: marquee var(--speed) linear infinite;
+  }
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+  .marquee li {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.15rem 1.5rem 1.15rem 0;
+    white-space: nowrap;
+    font-weight: 700;
+    font-stretch: 75%;
+    font-size: clamp(0.95rem, 0.8rem + 0.6vw, 1.25rem);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+  }
+  .marquee li :global(.marquee__star) {
+    color: var(--sky);
+    font-size: 0.9em;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,90 @@
+---
+/**
+ * Section heading: index + kicker line, big display title, optional intro.
+ * Title supports *accent* words (see src/lib/format.ts).
+ */
+import { rich } from '../../lib/format';
+
+interface Props {
+  index: string;
+  kicker: string;
+  title: string;
+  intro?: string;
+  id: string;
+}
+
+const { index, kicker, title, intro, id } = Astro.props;
+---
+
+<header class="sh">
+  <div class="sh__meta" data-reveal="fade">
+    <span class="sh__index tabular">{index}</span>
+    <span class="sh__rule" aria-hidden="true"></span>
+    <span class="label">{kicker}</span>
+  </div>
+  <div class:list={['sh__main', { 'sh__main--solo': !intro }]}>
+    <h2 class="sh__title display" id={id} data-reveal="lines">
+      <span class="line"><span set:html={rich(title)} /></span>
+    </h2>
+    {intro && <p class="sh__intro" data-reveal style="--d:180">{intro}</p>}
+  </div>
+</header>
+
+<style>
+  .sh {
+    margin-bottom: clamp(2.75rem, 2rem + 3vw, 4.75rem);
+  }
+  .sh__meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.4rem;
+  }
+  .sh__index {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.35rem;
+    line-height: 1;
+    color: var(--sky);
+  }
+  .sh__rule {
+    width: 56px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--sky), transparent);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 1.2s var(--ease-out) 0.2s;
+  }
+  .sh__meta.is-in .sh__rule,
+  :global(html:not(.js)) .sh__rule {
+    transform: none;
+  }
+  .sh__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 1.5rem 3rem;
+  }
+  .sh__main--solo {
+    grid-template-columns: 1fr;
+  }
+  .sh__title {
+    font-size: var(--fs-display);
+  }
+  .sh__intro {
+    max-width: 38ch;
+    justify-self: end;
+    color: var(--text-soft);
+    font-size: var(--fs-md);
+    line-height: 1.55;
+    padding-bottom: 0.6rem;
+  }
+  @media (max-width: 899px) {
+    .sh__main {
+      grid-template-columns: 1fr;
+    }
+    .sh__intro {
+      justify-self: start;
+    }
+  }
+</style>
