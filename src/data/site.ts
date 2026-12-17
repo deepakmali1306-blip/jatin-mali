@@ -9,6 +9,7 @@
  * ===================================================================== */
 
 import type {
+  AboutLink,
   CTA,
   Channel,
   ExperienceItem,
@@ -42,7 +43,9 @@ export const profile = {
   name: 'Jatin Mali',
   firstName: 'Jatin',
   initials: 'JM',
-  role: 'Video Editor',
+  role: 'Cinematographer & Video Editor',
+  /** Instagram handle without @ — used in About and the social links. */
+  instagram: 'beatking_jatin',
   /* Address */
   street: 'Hathipol',
   city: 'Udaipur',
@@ -68,6 +71,8 @@ export const profile = {
   whatsapp: `https://wa.me/${PHONE.replace('+', '')}`,
 };
 
+const instagramUrl = `https://www.instagram.com/${profile.instagram}/`;
+
 /** Main contact shown in the hero and menu: email if set, otherwise phone. */
 export const primaryContact = profile.email
   ? { label: 'Email', value: profile.email, href: `mailto:${profile.email}` }
@@ -81,12 +86,12 @@ export const site = {
   url: 'https://deepak-mali-portfolio.netlify.app',
   lang: 'en',
   locale: 'en_IN',
-  title: `${profile.name} — Video Editor | Reels, Shorts & Promo Videos`,
-  description: `Portfolio of ${profile.name}, a freelance video editor from Udaipur, India — scroll-stopping reels, shorts and promotional videos for brands, venues and creators.`,
+  title: `${profile.name} — Cinematographer, Video Creator & Editor | Udaipur`,
+  description: `Portfolio of ${profile.name}, a cinematographer, video creator and video editor from Udaipur, India — cinematic shoots, 4K visuals, 120 FPS slow motion and trendy, engaging edits.`,
   /** 1200×630 social preview image (path in /public or full URL). Leave empty for none. */
   ogImage: '',
-  themeColor: '#030913',
-  keywords: ['video editor', 'reels editor', 'shorts editor', 'promotional videos', 'Udaipur', 'DaVinci Resolve', 'CapCut'],
+  themeColor: '#ffffff',
+  keywords: ['cinematographer', 'video creator', 'video editor', 'cinematic content creator', 'cinematic reels', '4K video', 'slow motion', 'Udaipur'],
 };
 
 /* ---------------------------------------------------------------------
@@ -105,26 +110,24 @@ export const nav: NavLink[] = [
  * ------------------------------------------------------------------- */
 export const hero = {
   eyebrow: `${profile.name} — ${profile.role}`,
-  headline: [
-    { text: 'Cuts that' },
-    { text: 'stop the' },
-    { text: 'scroll.', accent: true },
-  ] satisfies HeadlineLine[],
+  /* One big word on one line (Anton, sized to fill the width). */
+  headline: [{ text: 'Portfolio' }] satisfies HeadlineLine[],
   intro:
-    'I craft reels, shorts and promotional videos for brands, venues and creators — paced for attention, finished with care.',
+    'Cinematographer, video creator & editor — cinematic shoots, 4K visuals, 120 FPS slow motion and trendy, engaging edits.',
   ctas: [
     { label: 'View my work', href: '#work', variant: 'primary', icon: 'lucide:play' },
     { label: "Let's talk", href: '#contact', variant: 'ghost', icon: 'lucide:arrow-up-right' },
   ] satisfies CTA[],
   /** Scrolling strip at the bottom of the hero. */
   marquee: [
-    'Instagram Reels',
-    'YouTube Shorts',
-    'Brand Promos',
+    'Cinematography',
+    'Cinematic Shoots',
+    '4K Visuals',
+    '120 FPS Slow Motion',
+    'Video Editing',
     'Color Grading',
-    'Captions & Motion',
-    'Event Films',
-    'Hospitality & Real Estate',
+    'Cinematic Reels',
+    'Event & Fashion Films',
   ],
 };
 
@@ -134,14 +137,19 @@ export const hero = {
 export const about = {
   heading: {
     kicker: 'About me',
-    title: 'Behind the *cut*',
+    title: 'Behind the *lens*',
   } satisfies SectionIntro,
-  lead: `Hi, I'm ${profile.firstName} — a passionate *video editor* from Udaipur, India, creating engaging and creative video content.`,
+  lead: "I'm a *Cinematographer, Video Creator & Editor* specializing in cinematic shoots, high-quality **4K visuals**, **120 FPS slow-motion shots**, and trendy, engaging edits. 🎬",
   /* Use **bold** to highlight words. */
   paragraphs: [
-    'I edit **reels, shorts and promotional videos** for social media — shaping raw footage into clean, fast-paced stories that hold attention from the first second to the last.',
-    'Every project gets the same care: a strong hook, tight pacing, clean captions and colour that fits the brand. I keep learning new techniques so each edit is better than the last.',
+    'I love creating visually stunning content that captures attention and tells compelling stories through cinematic visuals and professional editing.',
+    "I'd love to work with you and create visually stunning reels that truly stand out.",
+    "I'm also open to **barter collaborations** for the right opportunity. 🤝",
+    "If you're interested in working together, let's connect and create something amazing! 🚀",
+    '**If you wanna know something more about my work, let me know! DM me back.**',
   ],
+  /** Link shown under the text. Set to null to hide it. */
+  link: { label: 'Instagram', value: `@${profile.instagram}`, href: instagramUrl, icon: 'ri:instagram-line' } as AboutLink | null,
   /*
    * Numbers row (optional — hidden while empty). Example:
    *   { value: 50, suffix: '+', label: 'Reels edited' },
@@ -163,37 +171,41 @@ export const skills = {
   heading: {
     kicker: 'Skills & tools',
     title: 'Craft & *tools*',
-    intro: 'From raw footage to final export — story, pacing, sound and colour, handled end to end.',
+    intro: 'From camera to final export — cinematic shooting, 4K visuals, slow motion and editing, handled end to end.',
   } satisfies SectionIntro,
   primary: [
     {
-      title: 'Video Editing',
-      text: 'Story-first cuts with clean pacing, rhythm and sound design.',
+      title: 'Cinematography',
+      text: 'Professional cinematic shoots with deliberate framing, light and camera movement.',
+      icon: 'lucide:aperture',
+    },
+    {
+      title: 'Video Creation',
+      text: 'Reels and films planned, shot and delivered end to end — from idea to post.',
       icon: 'lucide:clapperboard',
     },
     {
-      title: 'Reels & Shorts',
-      text: 'Hook-driven vertical edits built to hold attention on Instagram and YouTube.',
-      icon: 'lucide:smartphone',
+      title: 'Video Editing',
+      text: 'High-quality, trendy edits with clean pacing, transitions, sound and colour grading.',
+      icon: 'lucide:film',
     },
     {
-      title: 'Promotional Videos',
-      text: 'Brand, venue and product promos that sell the feeling, not just the features.',
-      icon: 'lucide:megaphone',
-    },
-    {
-      title: 'Social Media Content',
-      text: 'Consistent, on-brand edits sized and paced for every platform.',
-      icon: 'lucide:share-2',
+      title: 'Cinematic Content',
+      text: '4K visuals and 120 FPS slow-motion shots that make every reel stand out.',
+      icon: 'lucide:sparkles',
     },
   ] satisfies Skill[],
   toolsTitle: 'Tools & software',
   tools: [
-    { name: 'DaVinci Resolve', use: 'Editing, color grading & finishing', icon: 'si:davinciresolve', initials: 'DR' },
-    { name: 'CapCut', use: 'Fast-paced reels, captions & effects', initials: 'CC' },
+    { name: 'Adobe Lightroom', use: 'Photo editing & colour looks', icon: 'si:adobelightroom', initials: 'Lr' },
+    { name: 'DaVinci Resolve', use: 'Editing, colour grading & finishing', icon: 'si:davinciresolve', initials: 'DR' },
+    { name: 'CapCut', use: 'Trendy reels, captions & effects', icon: 'brand:capcut', initials: 'CC' },
+    { name: 'Adobe Photoshop', use: 'Thumbnails, retouching & design', icon: 'si:adobephotoshop', initials: 'Ps' },
+    { name: 'Canva', use: 'Social posts, covers & quick graphics', icon: 'si:canva', initials: 'Ca' },
   ] satisfies Tool[],
+  /* Extra chips card after the tools (optional — hidden while empty). */
   alsoTitle: 'Also familiar with',
-  also: ['Canva', 'Social Media Management'],
+  also: [] as string[],
 };
 
 /* ---------------------------------------------------------------------
@@ -225,12 +237,12 @@ const clip = (slug: string, landscape = false) => ({
 });
 
 const videos: Video[] = [
+  { title: 'City Palace', category: 'Travel', filter: 'Travel & Culture', duration: '0:38', ...clip('city-palace', true) },
   { title: 'Jewellery Shoot', category: 'Fashion', filter: 'Fashion', duration: '0:42', ...clip('jewellery-shoot') },
-  { title: 'Live Music Night', category: 'Event', filter: 'Events', duration: '0:47', ...clip('live-music-night') },
+  { title: 'Sufi Bollywood Live', category: 'Event', filter: 'Events', duration: '0:36', ...clip('sufi-bollywood-live') },
   { title: 'Architecture of Udaipur', category: 'Travel', filter: 'Travel & Culture', duration: '0:14', ...clip('udaipur-architecture', true) },
   { title: 'Bridal Lehenga Shoot', category: 'Fashion', filter: 'Fashion', duration: '0:15', ...clip('bridal-lehenga-shoot') },
   { title: 'Jungle Theme Birthday', category: 'Event', filter: 'Events', duration: '0:35', ...clip('jungle-theme-birthday') },
-  { title: 'City Palace', category: 'Travel', filter: 'Travel & Culture', duration: '0:38', ...clip('city-palace', true) },
   { title: 'Bollywood Night', category: 'Event', filter: 'Events', duration: '0:33', ...clip('bollywood-night') },
   { title: 'Gangaur Festival', category: 'Festival', filter: 'Travel & Culture', duration: '0:30', ...clip('gangaur-festival', true) },
 ];
@@ -238,14 +250,14 @@ const videos: Video[] = [
 export const work = {
   heading: {
     kicker: 'Selected work',
-    title: 'Recent *edits*',
-    intro: 'Fashion shoots, events and travel films from Udaipur. Hover to preview, tap to play.',
+    title: 'Recent *films*',
+    intro: 'Fashion shoots, events and travel films from Udaipur — shot and edited by me. Hover to preview, tap to play.',
   } satisfies SectionIntro,
   allLabel: 'All',
   note: 'Tap any card to play — use ← → keys or swipe to move between videos.',
   empty: {
     title: 'New work coming soon',
-    text: 'A fresh showcase of reels, shorts and promo edits is on its way. In the meantime, feel free to get in touch.',
+    text: 'A fresh showcase of cinematic shoots and edits is on its way. In the meantime, feel free to get in touch.',
     cta: { label: "Let's talk", href: '#contact', icon: 'lucide:arrow-up-right' } satisfies CTA,
   },
   videos,
@@ -257,13 +269,13 @@ export const work = {
 export const workflow = {
   heading: {
     kicker: 'How I work',
-    title: 'From brief to *final cut*',
-    intro: 'A simple, transparent workflow so you always know where your video stands.',
+    title: 'From shoot to *final cut*',
+    intro: 'A simple, transparent workflow — from camera to final edit — so you always know where your video stands.',
   } satisfies SectionIntro,
   steps: [
-    { title: 'Brief', text: 'We align on the goal, audience, platform and the feeling the video should leave.', icon: 'lucide:message-square-text' },
-    { title: 'Rough cut', text: 'I shape the story — hook, pacing and structure — and share a first draft.', icon: 'lucide:scissors' },
-    { title: 'Polish', text: 'Colour, sound, captions and motion details bring the edit to life.', icon: 'lucide:wand-sparkles' },
+    { title: 'Brief', text: 'We align on the idea, the look, the platform and the feeling the video should leave.', icon: 'lucide:message-square-text' },
+    { title: 'Shoot', text: 'Cinematic shooting in 4K, with 120 FPS slow motion for the moments that matter.', icon: 'lucide:camera' },
+    { title: 'Edit', text: 'Trendy, engaging edits — pacing, transitions, sound and colour grading.', icon: 'lucide:scissors' },
     { title: 'Deliver', text: 'Final exports sized for every platform, ready to post.', icon: 'lucide:send' },
   ] satisfies Step[],
 };
@@ -278,7 +290,7 @@ export const contact = {
     { text: 'something' },
     { text: 'worth watching.', accent: true },
   ] satisfies HeadlineLine[],
-  text: 'Have a reel, promo or campaign in mind? Tell me about it and let’s bring it to life.',
+  text: 'Planning a shoot, a reel or a cinematic film? Tell me about it and let’s create something that stands out.',
   // Opens email when profile.email is set, otherwise WhatsApp.
   cta: (profile.email
     ? { label: 'Start a project', href: `mailto:${profile.email}`, icon: 'lucide:arrow-up-right' }
@@ -296,11 +308,11 @@ export const contact = {
 
 /* ---------------------------------------------------------------------
  * SOCIAL LINKS
- * Placeholders — replace each href with your profile URL.
+ * YouTube and LinkedIn are placeholders — replace each href with your profile URL.
  * Remove a line to hide that icon everywhere.
  * ------------------------------------------------------------------- */
 export const socials: Social[] = [
-  { label: 'Instagram', href: 'https://www.instagram.com/', icon: 'ri:instagram-line' },
+  { label: 'Instagram', href: instagramUrl, icon: 'ri:instagram-line' },
   { label: 'YouTube', href: 'https://www.youtube.com/', icon: 'ri:youtube-line' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/', icon: 'ri:linkedin-box-line' },
   { label: 'WhatsApp', href: profile.whatsapp, icon: 'ri:whatsapp-line' },

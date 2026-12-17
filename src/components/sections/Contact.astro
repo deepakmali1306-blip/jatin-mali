@@ -103,15 +103,7 @@ import Icon from '../ui/Icon.astro';
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(180deg, var(--bg) 0%, #051329 45%, #071b3a 100%);
-  }
-  /* blend the glow into the footer colour so there's no hard edge */
-  .contact__bg::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    height: 38%;
-    background: linear-gradient(180deg, rgba(7, 27, 58, 0), #071b3a 92%);
+    background: var(--bg);
   }
   .contact__glow {
     position: absolute;
@@ -120,7 +112,7 @@ import Icon from '../ui/Icon.astro';
     width: min(1400px, 140vw);
     aspect-ratio: 1.6;
     transform: translateX(-50%);
-    background: radial-gradient(closest-side, rgba(245, 248, 253, 0.32), rgba(142, 192, 255, 0.2) 35%, rgba(51, 133, 233, 0.1) 60%, transparent);
+    background: radial-gradient(closest-side, var(--accent-tint-strong), var(--accent-tint) 40%, transparent);
   }
   .contact__horizon {
     position: absolute;
@@ -128,7 +120,7 @@ import Icon from '../ui/Icon.astro';
     right: 0;
     bottom: 32%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(142, 192, 255, 0.35), transparent);
+    background: linear-gradient(90deg, transparent, var(--accent-line), transparent);
   }
 
   .contact__meta {
@@ -142,15 +134,16 @@ import Icon from '../ui/Icon.astro';
     font-style: italic;
     font-size: 1.35rem;
     line-height: 1;
-    color: var(--sky);
+    color: var(--accent);
   }
   .contact__rule {
     width: 56px;
     height: 1px;
-    background: linear-gradient(90deg, var(--sky), transparent);
+    background: linear-gradient(90deg, var(--accent), transparent);
   }
 
   .contact__title {
+    color: var(--accent);
     font-size: clamp(3.4rem, 1rem + 10vw, 10.5rem);
     margin-bottom: clamp(2rem, 4vw, 3rem);
   }
@@ -184,11 +177,13 @@ import Icon from '../ui/Icon.astro';
     padding: 1.5rem;
     transition:
       transform 0.6s var(--ease-out),
-      border-color 0.4s;
+      border-color 0.4s,
+      box-shadow 0.6s var(--ease-out);
   }
   .ccard:hover {
     transform: translateY(-5px);
-    border-color: var(--line-strong);
+    border-color: var(--accent-line);
+    box-shadow: var(--shadow-hover);
   }
   .ccard__head {
     display: flex;
@@ -202,9 +197,9 @@ import Icon from '../ui/Icon.astro';
     place-items: center;
     border-radius: 12px;
     font-size: 1.15rem;
-    color: var(--sky);
-    background: rgba(51, 133, 233, 0.14);
-    border: 1px solid var(--line-strong);
+    color: var(--accent);
+    background: var(--accent-tint);
+    border: 1px solid var(--accent-line);
   }
   .ccard__value {
     font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
@@ -213,7 +208,7 @@ import Icon from '../ui/Icon.astro';
     transition: color 0.3s;
   }
   .ccard__value:hover {
-    color: var(--sky);
+    color: var(--accent);
   }
   .ccard__actions {
     display: flex;
@@ -232,19 +227,27 @@ import Icon from '../ui/Icon.astro';
     font-size: 0.8rem;
     font-weight: 600;
     color: var(--text-soft);
+    background: var(--surface);
     transition:
       background 0.3s,
       color 0.3s,
-      border-color 0.3s;
+      border-color 0.3s,
+      box-shadow 0.3s;
   }
   .mini-btn:hover {
-    border-color: rgba(142, 192, 255, 0.55);
-    color: var(--text);
-    background: rgba(51, 133, 233, 0.14);
+    border-color: var(--accent);
+    color: var(--accent);
   }
   .mini-btn--solid {
-    background: rgba(245, 248, 253, 0.08);
-    color: var(--text);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+  .mini-btn--solid:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--on-accent);
+    box-shadow: var(--shadow-accent);
   }
 
   /* Socials */
@@ -269,7 +272,7 @@ import Icon from '../ui/Icon.astro';
     padding: 0 1.1rem 0 0.9rem;
     border-radius: var(--radius-pill);
     border: 1px solid var(--line-strong);
-    background: rgba(3, 9, 19, 0.35);
+    background: var(--surface);
     font-size: 0.875rem;
     font-weight: 500;
     color: var(--text-soft);
@@ -281,12 +284,17 @@ import Icon from '../ui/Icon.astro';
   }
   .social :global(svg) {
     font-size: 1.15rem;
+    color: var(--accent);
+    transition: color 0.3s;
   }
   .social:hover {
-    background: var(--lamp);
-    border-color: var(--lamp);
-    color: var(--midnight);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
     transform: translateY(-3px);
+  }
+  .social:hover :global(svg) {
+    color: var(--on-accent);
   }
 
   @media (max-width: 899px) {

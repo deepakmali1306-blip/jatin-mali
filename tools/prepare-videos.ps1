@@ -10,6 +10,7 @@
   To add a video: drop the original next to this project (or set $SourceDir),
   add a line below, run   powershell -File tools/prepare-videos.ps1
   then add the matching entry to `videos` in src/data/site.ts.
+  Only one video:         powershell -File tools/prepare-videos.ps1 -Only my-slug
 
   Fields:
     file    original file name
@@ -18,15 +19,18 @@
     rotate  'left' / 'right' if the original is stored sideways
     crop    ffmpeg crop to remove black bars (after rotating), or ''
     focus   0..1 horizontal position of the 9:16 crop for landscape videos (0.5 = centre)
+    copy    $true if the original is already a web-ready 720p H.264 MP4: it is kept
+            as is (no quality loss), only made to start playing faster
 #>
 param(
   [string]$SourceDir = (Join-Path $PSScriptRoot '..'),
+  [string[]]$Only = @(),
   [switch]$Force
 )
 
 $Videos = @(
   @{ file = 'IMG_0742.MP4'; slug = 'jewellery-shoot';      at = 14.6; rotate = '';     crop = '';                 focus = 0.5 }
-  @{ file = 'IMG_2327.MOV'; slug = 'live-music-night';     at = 39.6; rotate = '';     crop = '';                 focus = 0.5 }
+  @{ file = 'new video.MP4'; slug = 'sufi-bollywood-live'; at = 6;    rotate = '';     crop = '';                 focus = 0.5; copy = $true }
   @{ file = 'IMG_5286.MP4'; slug = 'udaipur-architecture'; at = 8.4;  rotate = 'left'; crop = '';                 focus = 0.5 }
   @{ file = 'IMG_3147.MOV'; slug = 'bridal-lehenga-shoot'; at = 8.9;  rotate = '';     crop = '';                 focus = 0.5 }
   @{ file = 'IMG_1995.MOV'; slug = 'jungle-theme-birthday'; at = 29.8; rotate = '';    crop = '';                 focus = 0.5 }
@@ -40,6 +44,7 @@ $out = Join-Path $PSScriptRoot '..\public\media\work'
 New-Item -ItemType Directory -Force $out | Out-Null
 
 foreach ($v in $Videos) {
+  if ($Only.Count -and $Only -notcontains $v.slug) { continue }
   $src = Join-Path $SourceDir $v.file
   if (-not (Test-Path $src)) { Write-Warning "Missing: $src"; continue }
 
@@ -54,7 +59,11 @@ foreach ($v in $Videos) {
   $card = "crop='min(iw,ih*9/16)':ih:'(iw-min(iw,ih*9/16))*$($v.focus)':0"
 
   $mp4 = Join-Path $out "$($v.slug).mp4"
-  if ($Force -or -not (Test-Path $mp4)) {
+  if ($v.copy -and ($Force -or -not (Test-Path $mp4))) {
+    Write-Host "Copying $($v.file) -> $($v.slug).mp4"
+    ffmpeg -v error -y -i $src -map 0:v:0 -map 0:a:0? -c copy -movflags +faststart $mp4
+  }
+  elseif ($Force -or -not (Test-Path $mp4)) {
     Write-Host "Encoding $($v.file) -> $($v.slug).mp4"
     # Long side max 1280 px, never upscaled
     $scale = "scale='if(gt(iw,ih),min(1280,iw),-2)':'if(gt(iw,ih),-2,min(1280,ih))':flags=lanczos"

@@ -47,12 +47,16 @@ import SectionHeader from '../ui/SectionHeader.astro';
             </li>
           ))
         }
-        <li class="tool tool--also surface" data-reveal>
-          <p class="label">{skills.alsoTitle}</p>
-          <ul class="chips">
-            {skills.also.map((item) => <li class="chip">{item}</li>)}
-          </ul>
-        </li>
+        {
+          skills.also.length > 0 && (
+            <li class="tool tool--also surface" data-reveal>
+              <p class="label">{skills.alsoTitle}</p>
+              <ul class="chips">
+                {skills.also.map((item) => <li class="chip">{item}</li>)}
+              </ul>
+            </li>
+          )
+        }
       </ul>
     </div>
   </div>
@@ -67,9 +71,8 @@ import SectionHeader from '../ui/SectionHeader.astro';
     inset: 0;
     z-index: -1;
     background:
-      radial-gradient(45% 35% at 15% 30%, rgba(51, 133, 233, 0.18), transparent 70%),
-      radial-gradient(40% 40% at 90% 75%, rgba(219, 223, 230, 0.07), transparent 70%),
-      linear-gradient(180deg, var(--bg) 0%, #061733 22%, #082245 55%, #061733 82%, var(--bg) 100%);
+      radial-gradient(45% 35% at 15% 30%, var(--accent-tint), transparent 70%),
+      var(--bg);
   }
 
   /* Skill cards */
@@ -85,11 +88,13 @@ import SectionHeader from '../ui/SectionHeader.astro';
     min-height: 300px;
     transition:
       transform 0.6s var(--ease-out),
-      border-color 0.4s;
+      border-color 0.4s,
+      box-shadow 0.6s var(--ease-out);
   }
   .skill:hover {
     transform: translateY(-6px);
-    border-color: var(--line-strong);
+    border-color: var(--accent-line);
+    box-shadow: var(--shadow-hover);
   }
   .skill__head {
     display: flex;
@@ -105,10 +110,9 @@ import SectionHeader from '../ui/SectionHeader.astro';
     place-items: center;
     border-radius: 15px;
     font-size: 1.4rem;
-    color: var(--lamp);
-    background: linear-gradient(150deg, rgba(142, 192, 255, 0.28), rgba(11, 76, 154, 0.35));
-    border: 1px solid rgba(142, 192, 255, 0.25);
-    box-shadow: 0 10px 30px -10px rgba(51, 133, 233, 0.6);
+    color: var(--on-accent);
+    background: var(--accent);
+    box-shadow: var(--shadow-accent);
     transition: transform 0.6s var(--ease-out);
   }
   .skill:hover .skill__icon {
@@ -130,7 +134,7 @@ import SectionHeader from '../ui/SectionHeader.astro';
   }
   .skill__text {
     font-size: 0.95rem;
-    color: var(--text-muted);
+    color: var(--text-soft);
   }
 
   /* Tools */
@@ -142,8 +146,30 @@ import SectionHeader from '../ui/SectionHeader.astro';
   }
   .tools__grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
+  }
+  /* Tablet: an odd last card spans the full row */
+  .tools__grid > li:nth-child(odd):last-child,
+  .tool--also {
+    grid-column: 1 / -1;
+  }
+  /* Desktop: 3 cards per row; a last row of 2 shares the width, a single last card spans it */
+  @media (min-width: 900px) {
+    .tools__grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .tools__grid > li,
+    .tools__grid > li:nth-child(odd):last-child {
+      grid-column: span 2;
+    }
+    .tools__grid > li:nth-child(3n + 1):nth-last-child(2),
+    .tools__grid > li:nth-child(3n + 1):nth-last-child(2) + li {
+      grid-column: span 3;
+    }
+    .tools__grid > li:nth-child(3n + 1):last-child {
+      grid-column: 1 / -1;
+    }
   }
   .tool {
     display: flex;
@@ -151,10 +177,15 @@ import SectionHeader from '../ui/SectionHeader.astro';
     gap: 1.1rem;
     padding: 1.35rem;
     border-radius: var(--radius);
-    transition: transform 0.6s var(--ease-out);
+    transition:
+      transform 0.6s var(--ease-out),
+      border-color 0.4s,
+      box-shadow 0.6s var(--ease-out);
   }
   .tool:not(.tool--also):hover {
     transform: translateY(-4px);
+    border-color: var(--accent-line);
+    box-shadow: var(--shadow-hover);
   }
   .tool__logo {
     width: 58px;
@@ -163,12 +194,19 @@ import SectionHeader from '../ui/SectionHeader.astro';
     display: grid;
     place-items: center;
     border-radius: 16px;
-    background: radial-gradient(circle at 30% 25%, #ffffff, var(--halo) 55%, #b9c9e2);
-    color: var(--midnight);
+    background: var(--accent-tint);
+    border: 1px solid var(--accent-line);
+    color: var(--accent);
     font-size: 1.7rem;
     font-weight: 800;
     font-stretch: 70%;
-    box-shadow: 0 0 30px -6px rgba(142, 192, 255, 0.5);
+    transition:
+      background 0.4s,
+      color 0.4s;
+  }
+  .tool:hover .tool__logo {
+    background: var(--accent);
+    color: var(--on-accent);
   }
   .tool__logo span {
     font-size: 1.25rem;
@@ -184,7 +222,7 @@ import SectionHeader from '../ui/SectionHeader.astro';
   .tool__use {
     margin-top: 0.25rem;
     font-size: 0.875rem;
-    color: var(--text-muted);
+    color: var(--text-soft);
   }
   .tool--also {
     flex-direction: column;
@@ -199,14 +237,6 @@ import SectionHeader from '../ui/SectionHeader.astro';
     }
     .skill {
       min-height: 250px;
-    }
-  }
-  @media (max-width: 899px) {
-    .tools__grid {
-      grid-template-columns: 1fr 1fr;
-    }
-    .tool--also {
-      grid-column: 1 / -1;
     }
   }
   @media (max-width: 600px) {

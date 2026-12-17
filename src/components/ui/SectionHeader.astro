@@ -45,12 +45,12 @@ const { index, kicker, title, intro, id } = Astro.props;
     font-style: italic;
     font-size: 1.35rem;
     line-height: 1;
-    color: var(--sky);
+    color: var(--accent);
   }
   .sh__rule {
     width: 56px;
     height: 1px;
-    background: linear-gradient(90deg, var(--sky), transparent);
+    background: linear-gradient(90deg, var(--accent), transparent);
     transform-origin: left;
     transform: scaleX(0);
     transition: transform 1.2s var(--ease-out) 0.2s;
@@ -70,6 +70,7 @@ const { index, kicker, title, intro, id } = Astro.props;
   }
   .sh__title {
     font-size: var(--fs-display);
+    color: var(--accent);
   }
   .sh__intro {
     max-width: 38ch;

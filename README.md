@@ -43,10 +43,12 @@ compressed copies in `public/media/work/` (needs [ffmpeg](https://ffmpeg.org)).
    `tools/prepare-videos.ps1` (file name, slug, thumbnail second, and `rotate`/`crop`
    if it is stored sideways or has black bars). Then run:
    ```powershell
-   powershell -File tools/prepare-videos.ps1
+   powershell -File tools/prepare-videos.ps1 -Only my-slug
    ```
    For each video it makes a 720p web copy, a 9:16 thumbnail, a 4-second silent
-   hover preview and, for landscape videos, a 16:9 player poster.
+   hover preview and, for landscape videos, a 16:9 player poster. Leave out
+   `-Only` to process every video. Add `copy = $true` to a line whose original is
+   already a 720p H.264 MP4 to keep it as is instead of re-encoding.
 2. In `src/data/site.ts`, add one line to the `videos` list with the same slug:
    ```ts
    { title: 'Cafe Launch', category: 'Promo', filter: 'Brands', duration: '0:45', ...clip('cafe-launch') },
@@ -59,7 +61,8 @@ If the list is empty the Work section shows a "New work coming soon" card
 
 ### Icons
 `<Icon name="set:icon" />` — sets: `lucide` (UI, https://lucide.dev/icons),
-`ri` (Remix, brand icons, https://remixicon.com), `si` (Simple Icons logos).
+`ri` (Remix, brand icons, https://remixicon.com), `si` (Simple Icons logos),
+`brand` (extra logos such as CapCut, kept in `src/icons/brand.json`).
 
 ## Deploying (Netlify)
 `netlify.toml` is included: build command `npm run build`, publish folder `dist`.

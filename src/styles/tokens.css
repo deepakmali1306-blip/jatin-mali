@@ -1,58 +1,59 @@
 /* =====================================================================
- *  DESIGN TOKENS — "Blue Hour" theme
- *  Palette sampled from the theme image:
- *    sky #3385E9 · hills #084184 · lake #053B76 · deep water #172D52
- *    lamp #FFFFFF · halo #DBDFE6 · linen #AFA39C · sandstone #9C9083
+ *  DESIGN TOKENS — "White & Crimson" theme
+ *  Clean white pages, black type and one brand colour:
+ *    crimson #AA2C21 · ink #111111 · graphite #555555 · gray #777777
+ *    border #EEEEEE · white #FFFFFF
  *  Change the theme here; components only use these variables.
  * ===================================================================== */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   /* ---- Raw palette ---- */
-  --midnight: #030913;   /* page base, darker than the image's night water */
-  --night: #061226;
-  --deep: #0a1c38;       /* ~ deep water */
-  --lake: #0a2f5e;       /* ~ lake navy */
-  --cobalt: #0b4c9a;     /* ~ distant hills */
-  --azure: #3385e9;      /* sky — primary accent */
-  --sky: #8ec0ff;        /* lifted sky — text accents */
-  --halo: #dbdfe6;       /* lamp halo */
-  --lamp: #f5f8fd;       /* lamp light */
-  --linen: #ddd3c8;      /* linen shirt, lifted — warm accent */
-  --sand: #afa39c;
-  --stone: #9c9083;
+  --white: #ffffff;
+  --snow: #fafafa;        /* very light fill (footer, placeholders) */
+  --cloud: #f4f4f4;       /* light fill (counters, chips) */
+  --ink: #111111;         /* primary text */
+  --graphite: #555555;    /* secondary text */
+  --gray: #777777;        /* muted text */
+  --crimson: #aa2c21;     /* brand / accent — rgb(170, 44, 33) */
+  --crimson-deep: #8f2219; /* accent hover / pressed */
 
   /* ---- Semantic colors ---- */
-  --bg: var(--midnight);
-  --text: #e8edf5;
-  --text-soft: #b9c5d8;
-  --text-muted: #8494ae;
-  --accent: var(--azure);
-  --accent-soft: var(--sky);
-  --warm: var(--linen);
-  --line: rgba(142, 192, 255, 0.11);
-  --line-strong: rgba(142, 192, 255, 0.22);
+  --bg: var(--white);
+  --bg-soft: var(--snow);
+  --text: var(--ink);
+  --text-soft: var(--graphite);
+  --text-muted: var(--gray);
+  --accent: var(--crimson);
+  --accent-hover: var(--crimson-deep);
+  --on-accent: var(--white);                  /* text/icons on accent backgrounds */
+  --accent-tint: rgba(170, 44, 33, 0.07);     /* icon tiles, hover fills */
+  --accent-tint-strong: rgba(170, 44, 33, 0.12);
+  --accent-line: rgba(170, 44, 33, 0.32);     /* accent borders & rules */
+  --line: #eeeeee;
+  --line-strong: #e3e3e3;
 
   /* ---- Surfaces ---- */
-  --surface: linear-gradient(160deg, rgba(30, 66, 128, 0.26) 0%, rgba(6, 18, 38, 0.55) 100%);
-  --surface-hover: linear-gradient(160deg, rgba(40, 86, 160, 0.34) 0%, rgba(8, 24, 50, 0.6) 100%);
-  --glass-bg: rgba(6, 18, 38, 0.5);
-  --glass-bg-strong: rgba(5, 14, 30, 0.78);
-  --glass-border: rgba(170, 205, 255, 0.14);
-  --glass-blur: blur(18px) saturate(150%);
+  --surface: var(--white);
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-bg-strong: rgba(255, 255, 255, 0.94);
+  --glass-border: var(--line);
+  --glass-blur: blur(16px) saturate(180%);
 
-  /* ---- Gradients & light ---- */
-  --grad-sky: linear-gradient(180deg, #0d3c80 0%, #0a2a5a 34%, #061732 66%, var(--midnight) 100%);
-  --grad-accent: linear-gradient(120deg, var(--sky) 0%, var(--azure) 55%, var(--cobalt) 100%);
-  --grad-text: linear-gradient(180deg, #ffffff 10%, var(--halo) 45%, var(--sky) 100%);
-  --glow-lamp: radial-gradient(closest-side, rgba(245, 248, 253, 0.85), rgba(219, 223, 230, 0.32) 32%, rgba(51, 133, 233, 0.16) 62%, transparent);
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 60px -30px rgba(0, 0, 0, 0.7);
-  --shadow-glow: 0 0 0 1px rgba(142, 192, 255, 0.18), 0 20px 60px -20px rgba(51, 133, 233, 0.55);
+  /* ---- Shadows & light ---- */
+  --shadow-card: 0 1px 2px rgba(17, 17, 17, 0.04), 0 12px 32px -18px rgba(17, 17, 17, 0.16);
+  --shadow-hover: 0 2px 6px rgba(17, 17, 17, 0.05), 0 26px 50px -22px rgba(17, 17, 17, 0.24);
+  --shadow-soft: 0 10px 30px -16px rgba(17, 17, 17, 0.22);
+  --shadow-accent: 0 12px 30px -12px rgba(170, 44, 33, 0.5);
+  --shadow-accent-hover: 0 18px 40px -12px rgba(170, 44, 33, 0.6);
+  --glow-hero: radial-gradient(closest-side, rgba(170, 44, 33, 0.13), rgba(170, 44, 33, 0.05) 45%, transparent 72%);
+  --grain-opacity: 0;     /* film-grain overlay; e.g. 0.03 for a subtle paper texture (greys the white) */
 
   /* ---- Typography ---- */
   --font-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-serif: 'Instrument Serif', 'Times New Roman', Georgia, serif;
+  --font-poster: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;   /* hero "PORTFOLIO" word */
   --display-stretch: 66%;   /* Archivo width axis: 62% (narrow) → 125% (wide) */
   --display-weight: 800;
 
@@ -63,8 +64,9 @@
   --fs-lg: clamp(1.3rem, 1.05rem + 1vw, 1.85rem);
   --fs-xl: clamp(1.8rem, 1.3rem + 2vw, 3rem);
   --fs-display: clamp(3.2rem, 1.4rem + 7.6vw, 8.75rem);
-  /* hero headline also scales with viewport height so it always fits the first screen */
-  --fs-hero: clamp(3.5rem, min(1rem + 11vw, 19vh), 12.5rem);
+  /* hero word: min(25vw, 40vh) like the reference, capped so one line of
+     "PORTFOLIO" (≈3.8em wide in Anton) always fits inside the container */
+  --fs-hero: min(25vw, 40vh, (100vw - 2 * var(--gutter)) / 3.9, var(--container) / 3.9);
 
   /* ---- Layout ---- */
   --container: 1240px;

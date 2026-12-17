@@ -4,11 +4,13 @@
  *   <Icon name="lucide:play" />          UI icons      → https://lucide.dev/icons
  *   <Icon name="ri:instagram-line" />    Remix icons   → https://remixicon.com
  *   <Icon name="si:davinciresolve" />    Brand logos   → https://simpleicons.org
+ *   <Icon name="brand:capcut" />         Extra logos   → src/icons/brand.json
  * Size follows the surrounding font-size (1em) unless `size` is set.
  */
 import lucide from '@iconify-json/lucide/icons.json';
 import ri from '@iconify-json/ri/icons.json';
 import si from '@iconify-json/simple-icons/icons.json';
+import brand from '../../icons/brand.json';
 
 interface IconData {
   body: string;
@@ -34,6 +36,7 @@ const sets: Record<string, IconSet> = {
   lucide: lucide as IconSet,
   ri: ri as IconSet,
   si: si as IconSet,
+  brand: brand as IconSet,
 };
 
 const { name, size = '1em', label, class: className } = Astro.props;

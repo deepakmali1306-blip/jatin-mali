@@ -42,7 +42,7 @@ import SectionHeader from '../ui/SectionHeader.astro';
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: radial-gradient(60% 45% at 50% 100%, rgba(11, 76, 154, 0.2), transparent 70%);
+    background: radial-gradient(60% 45% at 50% 100%, var(--accent-tint), transparent 70%);
   }
 
   /* progress line connecting the steps (desktop) */
@@ -55,7 +55,7 @@ import SectionHeader from '../ui/SectionHeader.astro';
   .process__track span {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, var(--sky), var(--azure), rgba(142, 192, 255, 0.1));
+    background: linear-gradient(90deg, var(--accent), var(--accent) 60%, var(--accent-line));
     transform-origin: left;
     transform: scaleX(0);
     transition: transform 1.8s var(--ease-in-out) 0.2s;
@@ -75,10 +75,13 @@ import SectionHeader from '../ui/SectionHeader.astro';
     border-top-left-radius: 0;
     border-top-right-radius: 0;
     border-top-color: transparent;
-    transition: transform 0.6s var(--ease-out);
+    transition:
+      transform 0.6s var(--ease-out),
+      box-shadow 0.6s var(--ease-out);
   }
   .step:hover {
     transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
   }
   .step__top {
     display: flex;
@@ -91,9 +94,9 @@ import SectionHeader from '../ui/SectionHeader.astro';
     height: 13px;
     margin-top: -7px;
     border-radius: 50%;
-    background: var(--midnight);
-    border: 1.5px solid var(--sky);
-    box-shadow: 0 0 14px rgba(51, 133, 233, 0.7);
+    background: var(--bg);
+    border: 1.5px solid var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-tint-strong);
   }
   .step__num {
     padding-top: 1.1rem;
@@ -101,11 +104,11 @@ import SectionHeader from '../ui/SectionHeader.astro';
     font-style: italic;
     font-size: 2.4rem;
     line-height: 1;
-    color: rgba(142, 192, 255, 0.4);
+    color: var(--accent-line);
     transition: color 0.4s;
   }
   .step:hover .step__num {
-    color: var(--sky);
+    color: var(--accent);
   }
   .step__icon {
     display: inline-grid;
@@ -115,9 +118,9 @@ import SectionHeader from '../ui/SectionHeader.astro';
     margin-bottom: 1.1rem;
     border-radius: 12px;
     font-size: 1.15rem;
-    color: var(--sky);
-    background: rgba(51, 133, 233, 0.12);
-    border: 1px solid var(--line-strong);
+    color: var(--accent);
+    background: var(--accent-tint);
+    border: 1px solid var(--accent-line);
   }
   .step__title {
     font-weight: 800;
@@ -129,7 +132,7 @@ import SectionHeader from '../ui/SectionHeader.astro';
   }
   .step__text {
     font-size: 0.95rem;
-    color: var(--text-muted);
+    color: var(--text-soft);
   }
 
   @media (max-width: 1000px) {

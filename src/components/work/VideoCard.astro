@@ -52,19 +52,21 @@ const label = `Play video: ${[video.title, video.category, video.duration].filte
     border-radius: var(--radius);
     overflow: hidden;
     text-align: left;
-    background: var(--deep);
+    background: var(--cloud);
     border: 1px solid var(--line);
+    box-shadow: var(--shadow-card);
     isolation: isolate;
     transition:
       transform 0.6s var(--ease-out),
       box-shadow 0.6s var(--ease-out),
       border-color 0.4s;
   }
+  /* Hover: lift + slight scale, soft shadow, accent border */
   .vcard:hover,
   .vcard:focus-visible {
-    transform: translateY(-6px);
-    border-color: rgba(142, 192, 255, 0.4);
-    box-shadow: var(--shadow-glow);
+    transform: translateY(-6px) scale(1.02);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-hover);
   }
   .vcard:focus-visible {
     outline-offset: 4px;
@@ -100,9 +102,8 @@ const label = `Play video: ${[video.title, video.category, video.duration].filte
     filter: saturate(1.08);
   }
   .vcard__shade {
-    background:
-      linear-gradient(180deg, rgba(3, 9, 19, 0.55) 0%, transparent 24%, transparent 50%, rgba(3, 9, 19, 0.92) 100%),
-      linear-gradient(0deg, rgba(11, 76, 154, 0.25), transparent 40%);
+    /* dark fade top & bottom keeps the white captions readable on any footage */
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 24%, transparent 50%, rgba(0, 0, 0, 0.82) 100%);
   }
 
   .vcard__top {
@@ -117,13 +118,14 @@ const label = `Play video: ${[video.title, video.category, video.duration].filte
     font-style: italic;
     font-size: 1.25rem;
     line-height: 1;
-    color: var(--lamp);
+    color: var(--white);
   }
   .vcard__dur {
     padding: 0.2rem 0.55rem;
     border-radius: var(--radius-pill);
-    background: rgba(3, 9, 19, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--white);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     font-size: 0.7rem;
@@ -140,10 +142,10 @@ const label = `Play video: ${[video.title, video.category, video.duration].filte
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: rgba(245, 248, 253, 0.92);
-    color: var(--midnight);
+    background: var(--accent);
+    color: var(--on-accent);
     font-size: 1.25rem;
-    box-shadow: 0 0 0 8px rgba(245, 248, 253, 0.12), 0 12px 36px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 0 8px rgba(170, 44, 33, 0.25), 0 12px 36px rgba(0, 0, 0, 0.35);
     opacity: 0;
     transform: scale(0.7);
     transition:
@@ -181,13 +183,12 @@ const label = `Play video: ${[video.title, video.category, video.duration].filte
   .vcard__tag {
     padding: 0.18rem 0.55rem;
     border-radius: var(--radius-pill);
-    background: rgba(51, 133, 233, 0.3);
-    border: 1px solid rgba(142, 192, 255, 0.35);
+    background: var(--accent);
     font-size: 0.62rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--lamp);
+    color: var(--on-accent);
   }
   .vcard__title {
     font-weight: 800;
@@ -195,7 +196,7 @@ const label = `Play video: ${[video.title, video.category, video.duration].filte
     font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.35rem);
     line-height: 1.02;
     text-transform: uppercase;
-    color: #fff;
+    color: var(--white);
     transition: transform 0.6s var(--ease-out);
   }
   .vcard:hover .vcard__title {

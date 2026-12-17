@@ -19,7 +19,7 @@ const ogImage = site.ogImage ? new URL(site.ogImage, site.url).href : '';
 const mediaOrigin = MEDIA_BASE.startsWith('http') ? new URL(MEDIA_BASE).origin : '';
 
 const fontsHref =
-  'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&display=swap';
+  'https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&display=swap';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -55,7 +55,7 @@ const jsonLd = {
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content={site.themeColor} />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap.xml" />
 
@@ -120,8 +120,8 @@ const jsonLd = {
     inset: 0 0 auto;
     z-index: 150;
     height: 2px;
-    background: var(--grad-accent);
-    box-shadow: 0 0 12px rgba(51, 133, 233, 0.8);
+    background: var(--accent);
+    box-shadow: 0 0 10px rgba(170, 44, 33, 0.45);
     transform-origin: 0 50%;
     transform: scaleX(var(--p, 0));
     pointer-events: none;
@@ -133,11 +133,11 @@ const jsonLd = {
     z-index: 160;
     padding: 0.75rem 1.25rem;
     border-radius: var(--radius-pill);
-    background: var(--lamp);
-    color: var(--midnight);
+    background: var(--text);
+    color: var(--white);
     font-size: 0.875rem;
     font-weight: 600;
-    box-shadow: 0 16px 50px -12px rgba(142, 192, 255, 0.7);
+    box-shadow: var(--shadow-hover);
     opacity: 0;
     transform: translate(-50%, 16px);
     transition:

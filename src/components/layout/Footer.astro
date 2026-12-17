@@ -56,7 +56,7 @@ const year = new Date().getFullYear();
     position: relative;
     padding-top: clamp(3rem, 6vw, 5rem);
     padding-bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px));
-    background: linear-gradient(180deg, #071b3a 0%, var(--midnight) 100%);
+    background: var(--bg);
     border-top: 1px solid var(--line);
     overflow: hidden;
   }
@@ -80,8 +80,9 @@ const year = new Date().getFullYear();
     border-radius: 50%;
     font-weight: 800;
     font-stretch: 72%;
-    color: var(--midnight);
-    background: radial-gradient(circle at 32% 26%, #fff 0%, var(--halo) 42%, var(--sky) 100%);
+    color: var(--on-accent);
+    background: var(--accent);
+    box-shadow: var(--shadow-accent);
   }
   .footer__brand strong {
     display: block;
@@ -102,7 +103,7 @@ const year = new Date().getFullYear();
     transition: color 0.3s;
   }
   .footer__nav a:hover {
-    color: var(--sky);
+    color: var(--accent);
   }
   .footer__up {
     width: 52px;
@@ -110,16 +111,19 @@ const year = new Date().getFullYear();
     display: grid;
     place-items: center;
     border-radius: 50%;
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--accent);
+    color: var(--accent);
     font-size: 1.2rem;
     transition:
       background 0.3s,
       color 0.3s,
+      box-shadow 0.3s,
       transform 0.5s var(--ease-out);
   }
   .footer__up:hover {
-    background: var(--lamp);
-    color: var(--midnight);
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: var(--shadow-accent);
     transform: translateY(-4px);
   }
 
@@ -133,7 +137,7 @@ const year = new Date().getFullYear();
     text-transform: uppercase;
     text-align: center;
     white-space: nowrap;
-    background: linear-gradient(180deg, rgba(142, 192, 255, 0.34) 0%, rgba(142, 192, 255, 0.02) 90%);
+    background: linear-gradient(180deg, rgba(170, 44, 33, 0.22) 0%, rgba(170, 44, 33, 0.02) 90%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -168,8 +172,11 @@ const year = new Date().getFullYear();
       background 0.3s;
   }
   .footer__socials a:hover {
-    color: var(--midnight);
-    background: var(--lamp);
+    color: var(--on-accent);
+    background: var(--accent);
+  }
+  .footer__note :global(svg) {
+    color: var(--accent);
   }
   .footer__note {
     display: flex;

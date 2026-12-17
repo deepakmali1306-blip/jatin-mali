@@ -3,8 +3,11 @@
  * in the content file shows up as an error instead of a broken page.
  */
 
-/** Icon name as `set:icon` — sets: lucide (UI), ri (Remix, brands), si (Simple Icons, logos). */
-export type IconName = `${'lucide' | 'ri' | 'si'}:${string}`;
+/**
+ * Icon name as `set:icon` — sets: lucide (UI), ri (Remix, brands), si (Simple Icons, logos),
+ * brand (extra logos kept in src/icons/brand.json).
+ */
+export type IconName = `${'lucide' | 'ri' | 'si' | 'brand'}:${string}`;
 
 export interface NavLink {
   label: string;
@@ -40,6 +43,14 @@ export interface Stat {
   label: string;
   /** Pad to two digits (2 → "02"). */
   pad?: boolean;
+}
+
+/** Small labelled link, e.g. Instagram under the About text. */
+export interface AboutLink {
+  label: string;
+  value: string;
+  href: string;
+  icon: IconName;
 }
 
 export interface ExperienceItem {

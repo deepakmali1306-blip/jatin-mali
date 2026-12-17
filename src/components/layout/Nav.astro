@@ -81,11 +81,15 @@ import Icon from '../ui/Icon.astro';
     padding-top: env(safe-area-inset-top, 0px);
   }
   .nav::before {
-    /* soft fade behind the bar once scrolled */
+    /* white bar behind the nav once scrolled */
     content: '';
     position: absolute;
-    inset: 0 0 -24px;
-    background: linear-gradient(180deg, rgba(3, 9, 19, 0.85), rgba(3, 9, 19, 0));
+    inset: 0;
+    background: var(--glass-bg-strong);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 8px 30px -24px rgba(17, 17, 17, 0.35);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
     opacity: 0;
     transition: opacity 0.5s;
     pointer-events: none;
@@ -120,16 +124,17 @@ import Icon from '../ui/Icon.astro';
     font-stretch: 72%;
     font-size: 0.95rem;
     letter-spacing: 0.04em;
-    color: var(--midnight);
-    background: radial-gradient(circle at 32% 26%, #fff 0%, var(--halo) 42%, var(--sky) 100%);
-    box-shadow: 0 0 26px rgba(142, 192, 255, 0.45);
+    color: var(--on-accent);
+    background: var(--accent);
+    box-shadow: var(--shadow-accent);
     transition: transform 0.6s var(--ease-out), box-shadow 0.6s;
   }
   .nav__brand:hover .nav__mono {
     transform: rotate(-8deg) scale(1.06);
-    box-shadow: 0 0 36px rgba(142, 192, 255, 0.7);
+    box-shadow: var(--shadow-accent-hover);
   }
   .nav__name {
+    color: var(--text);
     font-weight: 600;
     font-size: 0.98rem;
     letter-spacing: 0.01em;
@@ -144,7 +149,7 @@ import Icon from '../ui/Icon.astro';
     border: 1px solid var(--glass-border);
     -webkit-backdrop-filter: var(--glass-blur);
     backdrop-filter: var(--glass-blur);
-    box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+    box-shadow: var(--shadow-soft);
     transition: background 0.4s;
   }
   .nav.is-scrolled .nav__pill {
@@ -162,12 +167,12 @@ import Icon from '../ui/Icon.astro';
     border-radius: var(--radius-pill);
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--text-soft);
+    color: var(--text);
     transition: color 0.3s;
   }
   .nav__link:hover,
   .nav__link.is-active {
-    color: #fff;
+    color: var(--accent);
   }
   .nav__indicator {
     position: absolute;
@@ -176,11 +181,8 @@ import Icon from '../ui/Icon.astro';
     height: calc(100% - 10px);
     width: 0;
     border-radius: var(--radius-pill);
-    background: linear-gradient(180deg, rgba(51, 133, 233, 0.42), rgba(11, 76, 154, 0.38));
-    border: 1px solid rgba(142, 192, 255, 0.38);
-    box-shadow:
-      0 0 20px rgba(51, 133, 233, 0.4),
-      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    background: var(--accent-tint);
+    border: 1px solid var(--accent-line);
     opacity: 0;
     transition:
       transform 0.55s var(--ease-out),
@@ -202,10 +204,20 @@ import Icon from '../ui/Icon.astro';
     height: 46px;
     border-radius: 50%;
     place-items: center;
+    color: var(--text);
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
     -webkit-backdrop-filter: var(--glass-blur);
     backdrop-filter: var(--glass-blur);
+    box-shadow: var(--shadow-soft);
+    transition:
+      color 0.3s,
+      border-color 0.3s;
+  }
+  .nav__toggle:hover,
+  .nav__toggle[aria-expanded='true'] {
+    color: var(--accent);
+    border-color: var(--accent-line);
   }
   .nav__burger {
     position: relative;
@@ -262,9 +274,8 @@ import Icon from '../ui/Icon.astro';
     gap: 2rem;
     padding: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 2rem) var(--gutter) calc(2rem + env(safe-area-inset-bottom, 0px));
     background:
-      radial-gradient(90% 60% at 85% 0%, rgba(51, 133, 233, 0.28), transparent 65%),
-      radial-gradient(70% 50% at 0% 100%, rgba(11, 76, 154, 0.25), transparent 70%),
-      rgba(3, 9, 19, 0.96);
+      radial-gradient(90% 60% at 85% 0%, rgba(170, 44, 33, 0.08), transparent 65%),
+      rgba(255, 255, 255, 0.97);
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
     overflow-y: auto;
@@ -310,19 +321,17 @@ import Icon from '../ui/Icon.astro';
     color: var(--text);
     transition: color 0.3s;
   }
+  .menu__link:hover,
+  .menu__link.is-active {
+    color: var(--accent);
+  }
   .menu__link small {
     font-family: var(--font-serif);
     font-style: italic;
     font-weight: 400;
     font-size: 1.1rem;
     font-stretch: normal;
-    color: var(--sky);
-  }
-  .menu__link.is-active span {
-    background: var(--grad-text);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--accent);
   }
   .menu__foot {
     display: grid;
@@ -347,7 +356,7 @@ import Icon from '../ui/Icon.astro';
     border-radius: 50%;
     border: 1px solid var(--line-strong);
     font-size: 1.2rem;
-    color: var(--text-soft);
+    color: var(--accent);
   }
   @media (min-width: 900px) {
     .menu {

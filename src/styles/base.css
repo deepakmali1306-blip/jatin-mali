@@ -79,8 +79,8 @@ p {
   text-wrap: pretty;
 }
 ::selection {
-  background: var(--azure);
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /* Film-grain texture over the whole page (static, very subtle) */
@@ -90,13 +90,13 @@ body::after {
   inset: 0;
   z-index: 300;
   pointer-events: none;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* ---------- Accessibility ---------- */
 :focus-visible {
-  outline: 2px solid var(--sky);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -121,8 +121,8 @@ body::after {
   z-index: 400;
   padding: 0.7rem 1.1rem;
   border-radius: var(--radius-pill);
-  background: var(--lamp);
-  color: var(--midnight);
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: 600;
   transform: translateY(-160%);
   transition: transform var(--dur) var(--ease-out);
@@ -159,10 +159,7 @@ body::after {
   font-stretch: normal;
   text-transform: none;
   letter-spacing: -0.02em;
-  background: var(--grad-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
   padding-right: 0.08em;
 }
 .label {
@@ -210,11 +207,11 @@ body::after {
 }
 .spot::before {
   z-index: -1;
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(142, 192, 255, 0.13), transparent 45%);
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(170, 44, 33, 0.05), transparent 45%);
 }
 .spot::after {
   padding: 1px;
-  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(170, 210, 255, 0.6), transparent 55%);
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(170, 44, 33, 0.55), transparent 55%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -239,7 +236,7 @@ body::after {
   padding: 0.45rem 0.95rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--line-strong);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-soft);
   color: var(--text-soft);
   font-size: var(--fs-sm);
   line-height: 1.2;
@@ -342,7 +339,7 @@ body::after {
 /* ---------- Scrollbar ---------- */
 @supports (scrollbar-color: auto) {
   html {
-    scrollbar-color: rgba(142, 192, 255, 0.25) var(--midnight);
+    scrollbar-color: #d4d4d4 var(--bg);
     scrollbar-width: thin;
   }
 }

@@ -48,8 +48,8 @@ import Icon from '../ui/Icon.astro';
   }
   .lb::backdrop {
     background:
-      radial-gradient(50% 60% at 50% 55%, rgba(51, 133, 233, 0.22), transparent 70%),
-      rgba(3, 9, 19, 0.9);
+      radial-gradient(50% 60% at 50% 55%, var(--accent-tint), transparent 70%),
+      rgba(255, 255, 255, 0.94);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     animation: lb-fade 0.4s var(--ease-out);
@@ -73,7 +73,7 @@ import Icon from '../ui/Icon.astro';
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--sky);
+    color: var(--accent);
   }
   .lb__title {
     font-weight: 800;
@@ -100,8 +100,8 @@ import Icon from '../ui/Icon.astro';
     overflow: hidden;
     background: #000;
     box-shadow:
-      0 0 0 1px var(--glass-border),
-      0 40px 120px -30px rgba(51, 133, 233, 0.55);
+      0 0 0 1px var(--line),
+      0 40px 100px -30px rgba(17, 17, 17, 0.45);
   }
   /* Landscape videos: 16:9 frame, as wide as the screen allows */
   .lb__frame.is-landscape {
@@ -126,18 +126,20 @@ import Icon from '../ui/Icon.astro';
     place-items: center;
     border-radius: 50%;
     font-size: 1.3rem;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+    box-shadow: var(--shadow-soft);
     transition:
       background 0.3s,
       color 0.3s,
+      border-color 0.3s,
       transform 0.4s var(--ease-out);
   }
   .lb__btn:hover {
-    background: var(--lamp);
-    color: var(--midnight);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
     transform: scale(1.06);
   }
 

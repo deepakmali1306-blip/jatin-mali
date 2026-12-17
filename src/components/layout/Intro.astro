@@ -22,8 +22,8 @@ import { profile } from '../../data/site';
     display: grid;
     place-items: center;
     background:
-      radial-gradient(60% 50% at 50% 55%, rgba(51, 133, 233, 0.22), transparent 70%),
-      var(--midnight);
+      radial-gradient(60% 50% at 50% 55%, rgba(170, 44, 33, 0.07), transparent 70%),
+      var(--bg);
     pointer-events: none;
     animation: intro-out 0.85s var(--ease-in-out) 0.75s forwards;
   }
@@ -42,22 +42,19 @@ import { profile } from '../../data/site';
     font-size: 3.4rem;
     line-height: 1;
     letter-spacing: 0.02em;
-    background: var(--grad-text);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--accent);
     animation: intro-rise 0.7s var(--ease-out) both;
   }
   .intro__bar {
     width: 120px;
     height: 1px;
-    background: rgba(142, 192, 255, 0.16);
+    background: var(--accent-tint-strong);
     overflow: hidden;
   }
   .intro__bar i {
     display: block;
     height: 100%;
-    background: var(--grad-accent);
+    background: var(--accent);
     transform-origin: left;
     animation: intro-bar 0.7s var(--ease-in-out) 0.05s both;
   }

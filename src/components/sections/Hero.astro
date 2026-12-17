@@ -80,12 +80,12 @@ import Marquee from '../ui/Marquee.astro';
     isolation: isolate;
   }
 
-  /* ---------- Background: blue-hour gradient + lamp glow ---------- */
+  /* ---------- Background: white + soft accent glow ---------- */
   .hero__bg {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--grad-sky);
+    background: var(--bg);
   }
   .hero__bg::after {
     content: '';
@@ -101,8 +101,7 @@ import Marquee from '../ui/Marquee.astro';
     width: min(70vmax, 1100px);
     aspect-ratio: 1;
     margin: calc(min(70vmax, 1100px) / -2) 0 0 calc(min(70vmax, 1100px) / -2);
-    background: var(--glow-lamp);
-    opacity: 0.45;
+    background: var(--glow-hero);
     transform: translate3d(var(--gx, 0px), var(--gy, 0px), 0);
     transition: transform 1.6s var(--ease-out);
     will-change: transform;
@@ -142,17 +141,28 @@ import Marquee from '../ui/Marquee.astro';
     font-weight: 500;
   }
   .hero__eyebrow {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--glass-border);
+    background: var(--surface);
+    border: 1px solid var(--line);
     color: var(--text-soft);
   }
   .hero__status {
     color: var(--text);
-    box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+    box-shadow: var(--shadow-soft);
   }
 
+  /* One poster word across the full width, the intro + buttons below it on the right */
   .hero__title {
+    grid-column: 1 / -1;
+    font-family: var(--font-poster);
+    font-weight: 400;
+    font-stretch: normal;
     font-size: var(--fs-hero);
+    line-height: 0.9;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+  }
+  .hero__title .line > span {
+    color: var(--accent);
   }
   .hero__title em {
     font-size: 1.04em;
@@ -160,6 +170,7 @@ import Marquee from '../ui/Marquee.astro';
   }
 
   .hero__aside {
+    grid-column: 2;
     padding-bottom: 0.4rem;
   }
   .hero__intro {
@@ -186,8 +197,7 @@ import Marquee from '../ui/Marquee.astro';
     position: absolute;
     inset: 0 0 auto;
     height: 1px;
-    background: linear-gradient(90deg, rgba(142, 192, 255, 0.18) 0%, rgba(142, 192, 255, 0.45) 55%, rgba(219, 223, 230, 0.7) 78%, transparent 100%);
-    box-shadow: 0 0 40px 6px rgba(51, 133, 233, 0.12);
+    background: linear-gradient(90deg, var(--line-strong) 0%, var(--accent-line) 55%, var(--accent) 78%, transparent 100%);
   }
   .hero__meta dt {
     margin-bottom: 0.3rem;
@@ -198,6 +208,7 @@ import Marquee from '../ui/Marquee.astro';
     font-weight: 500;
   }
   .hero__meta a {
+    color: var(--accent);
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
     transition: background-size 0.5s var(--ease-out);
   }
@@ -211,15 +222,15 @@ import Marquee from '../ui/Marquee.astro';
     height: 8px;
     flex: none;
     border-radius: 50%;
-    background: var(--sky);
-    box-shadow: 0 0 10px var(--azure);
+    background: var(--accent);
+    box-shadow: 0 0 10px rgba(170, 44, 33, 0.5);
   }
   .pulse::after {
     content: '';
     position: absolute;
     inset: -4px;
     border-radius: 50%;
-    border: 1px solid var(--sky);
+    border: 1px solid var(--accent);
     animation: pulse 2.2s var(--ease-out) infinite;
   }
 
@@ -251,10 +262,8 @@ import Marquee from '../ui/Marquee.astro';
     .hero__main {
       grid-template-columns: 1fr;
     }
-    .hero__title {
-      font-size: clamp(3.5rem, 1.5rem + 13vw, 9rem);
-    }
     .hero__aside {
+      grid-column: 1;
       max-width: 46ch;
     }
     .hero__glow {
@@ -263,9 +272,6 @@ import Marquee from '../ui/Marquee.astro';
     }
   }
   @media (max-width: 560px) {
-    .hero__title {
-      font-size: clamp(3.4rem, 20vw, 5.75rem);
-    }
     .hero__ctas :global(.btn) {
       flex: 1 1 auto;
     }
