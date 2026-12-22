@@ -245,6 +245,14 @@ const videos: Video[] = [
   { title: 'Jungle Theme Birthday', category: 'Event', filter: 'Events', duration: '0:35', ...clip('jungle-theme-birthday') },
   { title: 'Bollywood Night', category: 'Event', filter: 'Events', duration: '0:33', ...clip('bollywood-night') },
   { title: 'Gangaur Festival', category: 'Festival', filter: 'Travel & Culture', duration: '0:30', ...clip('gangaur-festival', true) },
+  { title: 'Ashok Gandharva Showreel', category: 'Live Music', filter: 'Live Music', duration: '1:01', ...clip('ashok-gandharva-showreel', true) },
+  { title: 'Ashok Gandharva Bollywood Live', category: 'Live Music', filter: 'Live Music', duration: '0:43', ...clip('ashok-gandharva-bollywood-live') },
+  { title: 'Classic Melodies to Bollywood', category: 'Live Music', filter: 'Live Music', duration: '0:28', ...clip('classic-to-bollywood') },
+  { title: 'Sufi Night', category: 'Live Music', filter: 'Live Music', duration: '0:38', ...clip('sufi-night-stage') },
+  { title: 'The Bollywood Show', category: 'Live Music', filter: 'Live Music', duration: '0:41', ...clip('the-bollywood-show') },
+  { title: 'Sufi Bollywood Night', category: 'Live Music', filter: 'Live Music', duration: '0:36', ...clip('sufi-bollywood-night') },
+  { title: 'Royal Garden Concert', category: 'Live Music', filter: 'Live Music', duration: '1:15', ...clip('royal-garden-concert') },
+  { title: 'Strings & Soul', category: 'Live Music', filter: 'Live Music', duration: '0:49', ...clip('strings-and-soul') },
 ];
 
 export const work = {
